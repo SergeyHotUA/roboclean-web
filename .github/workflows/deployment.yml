@@ -27,8 +27,14 @@ jobs:
           npm ci
           npm run build
 
+      # GitHub Pages SPA fallback
       - name: Create page not found
         run: cp dist/index.html dist/404.html
+
+      # Cloudflare Pages SPA fallback (also copied from public/_redirects on build)
+      - name: Ensure Cloudflare SPA redirects
+        run: |
+          test -f dist/_redirects || printf '/*    /index.html   200\n' > dist/_redirects
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

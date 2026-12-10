@@ -5,9 +5,10 @@ const routes = [
         path: "/:locale?",
         component: RouterView,
         beforeEnter: (to, from, next) => {
-            if (to.params.locale === '')
-                window.location.replace("/en")
-
+            const locale = to.params.locale
+            if (!locale || !['en', 'es'].includes(locale)) {
+                return next({ path: '/en', replace: true })
+            }
             next()
         },
         children: [
