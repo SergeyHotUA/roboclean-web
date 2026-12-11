@@ -4,50 +4,47 @@
             <div v-if="screenWidth > 768" class="header-desktop">
                 <div class="row">
                     <div class="col-lg-3 col-md-3">
-                        <router-link :to="{name:'Home', params:{locale:$i18n.locale}}" class="logo">
+                        <router-link :to="{name:'Home'}" class="logo">
                             <img src="@/assets/img/logo.svg" class="img-fluid" alt="RoboCleaner">
                             <span>RoboCleaner</span>
                         </router-link>
                     </div>
-                    <div class="col-lg-7 col-md-8">
+                    <div class="col-lg-9 col-md-9">
                         <div class="top-menu">
                             <ul>
                                 <li>
                                     <router-link
-                                            :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_screenshots'}">
-                                        {{ $t("header.screenshots") }}
+                                            :to="{name:'Home', hash:'#block_screenshots'}">
+                                        Screenshots
                                     </router-link>
                                 </li>
-                                <li v-if="'en' === $i18n.locale">
+                                <li>
                                     <router-link
-                                            :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_why_robo_cleaner'}"
-                                            class="long-a">{{ $t("header.why_robo_cleaner") }}
+                                            :to="{name:'Home', hash:'#block_why_robo_cleaner'}"
+                                            class="long-a">Why RoboCleaner
                                     </router-link>
                                 </li>
                                 <li  v-if="false">
                                     <router-link
-                                            :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_subscribe'}">
-                                        {{ $t("header.subscribe") }}
+                                            :to="{name:'Home', hash:'#block_subscribe'}">
+                                        Subscribe
                                     </router-link>
                                 </li>
                                 <li v-if="false">
-                                    <router-link :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_plans'}">
-                                        {{ $t("header.plans") }}
+                                    <router-link :to="{name:'Home', hash:'#block_plans'}">
+                                        Plans
                                     </router-link>
                                 </li>
                                 <li><a href="https://apps.apple.com/us/app/robocleaner/id1603385704"
-                                       class="download check_download_link">{{ $t("header.download") }}</a></li>
+                                       class="download check_download_link">Download</a></li>
                             </ul>
                         </div>
-                    </div>
-                    <div class="col-lg-2 col-md-1">
-                        <change-language></change-language>
                     </div>
                 </div>
 
             </div>
             <div v-else class="header-mobile">
-                <router-link class="logo" :to="{name:'Home', params:{locale:$i18n.locale}}">
+                <router-link class="logo" :to="{name:'Home'}">
                     <img src="@/assets/img/logo.svg" class="img-fluid" alt="RoboCleaner">
                     <span>RoboCleaner</span>
                 </router-link>
@@ -66,30 +63,29 @@
                         <ul>
                             <li @click="isOpenMobileMenu = false">
                                 <router-link
-                                        :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_screenshots'}">
-                                    {{ $t("header.screenshots") }}
+                                        :to="{name:'Home', hash:'#block_screenshots'}">
+                                    Screenshots
                                 </router-link>
                             </li>
                             <li @click="isOpenMobileMenu = false">
                                 <router-link
-                                        :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_why_robo_cleaner'}">
-                                    {{ $t("header.why_robo_cleaner") }}
+                                        :to="{name:'Home', hash:'#block_why_robo_cleaner'}">
+                                    Why RoboCleaner
                                 </router-link>
                             </li>
                             <li @click="isOpenMobileMenu = false">
-                                <router-link :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_subscribe'}">
-                                    {{ $t("header.subscribe") }}
+                                <router-link :to="{name:'Home', hash:'#block_subscribe'}">
+                                    Subscribe
                                 </router-link>
                             </li>
                             <li v-if="false" @click="isOpenMobileMenu = false">
-                                <router-link :to="{name:'Home', params:{locale:$i18n.locale}, hash:'#block_plans'}">
-                                    {{ $t("header.plans") }}
+                                <router-link :to="{name:'Home', hash:'#block_plans'}">
+                                    Plans
                                 </router-link>
                             </li>
                             <li><a href="https://apps.apple.com/us/app/robocleaner/id1603385704"
-                                   class="download check_download_link">{{ $t("header.download") }}</a></li>
+                                   class="download check_download_link">Download</a></li>
                         </ul>
-                        <change-language @eventSetLocale="isOpenMobileMenu = false"></change-language>
                     </div>
                 </div>
             </div>
@@ -98,8 +94,6 @@
 </template>
 
 <script>
-import ChangeLanguage from "@/components/ChangeLanguage.vue"
-
 export default {
     name: "MainHeader",
     data() {
@@ -121,9 +115,6 @@ export default {
         updateScreenWidth() {
             this.screenWidth = window.innerWidth;
         }
-    },
-    components: {
-        ChangeLanguage
     }
 }
 </script>
@@ -195,9 +186,6 @@ header
       border-radius: 8px
       padding: 11px 18px
 
-  .change-language
-    margin-top: 20px
-
 .header-mobile
   display: table
   padding: 0 15px 0 15px
@@ -243,13 +231,6 @@ header
   li
     padding: 5px 0
 
-  .change-language
-    margin-left: auto
-    margin-right: -10px
-    margin-bottom: 16px
-    .tooltip-lang_content
-        right: 25px
-
 @media (max-width: 992px)
   .header-desktop
     .logo
@@ -264,15 +245,6 @@ header
 
       .long-a
         padding: 5px 12px
-
-    .change-language
-      position: fixed
-
-      .tooltip-lang_icon
-        display: none
-
-      .tooltip-lang_content
-        margin-left: -42px
 
 @media (max-width: 768px)
   header

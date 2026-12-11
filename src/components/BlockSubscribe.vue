@@ -5,11 +5,11 @@
                 <block-link-app></block-link-app>
             </div>
             <div class="block-subscribe-inner">
-                <div class="title">{{ $t("block_subscribe.title") }}</div>
-                <div class="desc">{{ $t("block_subscribe.desc") }}</div>
+                <div class="title">Subscribe to RoboCleaner news</div>
+                <div class="desc">Be the first to get the latest news about RoboCleaner product releases and more.</div>
                 <form @submit.prevent="subscribeUser">
-                    <input type="email" name="email" v-model="email" :placeholder='$t("block_subscribe.email")' required>
-                    <input type="submit" :value='$t("block_subscribe.subscribe")'>
+                    <input type="email" name="email" v-model="email" placeholder="Email" required>
+                    <input type="submit" value="Subscribe">
                 </form>
             </div>
         </div>
@@ -18,7 +18,7 @@
            title=""
            modalClass="modalBlockSubscribe">
         <div class="desc">
-            {{ $t("block_subscribe.modal_desc") }}
+            Thank you for subscribing to RoboCleaner news!
         </div>
     </Modal>
 </template>

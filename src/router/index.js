@@ -1,38 +1,33 @@
-import { createWebHistory, createRouter, RouterView } from "vue-router"
+import { createWebHistory, createRouter } from "vue-router"
 
 const routes = [
     {
-        path: "/:locale?",
-        component: RouterView,
-        beforeEnter: (to, from, next) => {
-            const locale = to.params.locale
-            if (!locale || !['en', 'es'].includes(locale)) {
-                return next({ path: '/en', replace: true })
-            }
-            next()
-        },
-        children: [
-            {
-                path: "",
-                name: "Home",
-                component: () => import("@/views/PageHome.vue"),
-            },
-            {
-                path: "contact",
-                name: "Contact",
-                component: () => import("@/views/PageContact.vue"),
-            },
-            {
-                path: "privacy",
-                name: "Privacy",
-                component: () => import("@/views/PagePrivacy.vue"),
-            },
-            {
-                path: "terms-of-use",
-                name: "TermsOfUse",
-                component: () => import("@/views/PageTermsOfUse.vue"),
-            }
-        ]
+        path: "/",
+        name: "Home",
+        component: () => import("@/views/PageHome.vue"),
+    },
+    {
+        path: "/contact",
+        name: "Contact",
+        component: () => import("@/views/PageContact.vue"),
+    },
+    {
+        path: "/privacy",
+        name: "Privacy",
+        component: () => import("@/views/PagePrivacy.vue"),
+    },
+    {
+        path: "/terms-of-use",
+        name: "TermsOfUse",
+        component: () => import("@/views/PageTermsOfUse.vue"),
+    },
+    {
+        path: "/:locale(en|es)/:pathMatch(.*)*",
+        redirect: to => {
+            const rest = to.params.pathMatch
+            const path = Array.isArray(rest) ? rest.join("/") : (rest || "")
+            return "/" + path
+        }
     },
 ];
 

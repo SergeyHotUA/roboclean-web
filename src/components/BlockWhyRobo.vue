@@ -1,95 +1,83 @@
 <template>
-    <div class="block-why-robo bg_blue" id="block_why_robo_cleaner" v-if="'en' === $i18n.locale">
+    <div class="block-why-robo bg_blue" id="block_why_robo_cleaner">
         <div class="container">
             <div class="block-why-robo-inner">
                 <table v-if="screenWidth > 576">
                     <tbody>
                     <tr>
-                        <th><strong>{{ $t("block_why_robo.table_col_1") }}</strong></th>
+                        <th><strong>Why RoboCleaner is better?</strong></th>
                         <th>
                             <div class="img">
                                 <img src="@/assets/img/block-why-robo/col1.webp"
-                                     :alt='$t("block_why_robo.table_col_2")'>
+                                     alt="Сommon solutions">
                             </div>
-                            <span>{{ $t("block_why_robo.table_col_2") }}</span>
+                            <span>Сommon solutions</span>
                         </th>
                         <th>
                             <div class="img">
                                 <img src="@/assets/img/block-why-robo/col2.webp"
-                                     :alt='$t("block_why_robo.table_col_3")'>
+                                     alt="RoboCleaner">
                             </div>
-                            <span>{{ $t("block_why_robo.table_col_3") }}</span>
+                            <span>RoboCleaner</span>
                         </th>
                     </tr>
                     <tr v-for="(item, index) in items" :key="index">
                         <td>
-                            <strong>{{ $t("block_why_robo." + item.title) }}</strong>
-                            <p>{{ $t("block_why_robo." + item.desc) }}</p>
+                            <strong>{{ item.title }}</strong>
+                            <p>{{ item.desc }}</p>
                         </td>
                         <td>
-                            <span class="status-success" v-if="item.param_1 === 1">{{
-                                $t("block_why_robo.good")
-                                }}</span>
-                            <span class="status-warn" v-else-if="item.param_1 === 2">{{
-                                $t("block_why_robo.average")
-                                }}</span>
-                            <span class="status-error" v-else-if="item.param_1 === 3">{{
-                                $t("block_why_robo.no")
-                                }}</span>
+                            <span class="status-success" v-if="item.param_1 === 1">Good</span>
+                            <span class="status-warn" v-else-if="item.param_1 === 2">Average</span>
+                            <span class="status-error" v-else-if="item.param_1 === 3">No</span>
                         </td>
                         <td>
-                            <span class="status-success" v-if="item.param_2 === 1">{{
-                                $t("block_why_robo.good")
-                                }}</span>
-                            <span class="status-warn" v-else-if="item.param_2 === 2">{{
-                                $t("block_why_robo.average")
-                                }}</span>
-                            <span class="status-error" v-else-if="item.param_2 === 3">{{
-                                $t("block_why_robo.no")
-                                }}</span>
+                            <span class="status-success" v-if="item.param_2 === 1">Good</span>
+                            <span class="status-warn" v-else-if="item.param_2 === 2">Average</span>
+                            <span class="status-error" v-else-if="item.param_2 === 3">No</span>
                         </td>
                     </tr>
                     </tbody>
                 </table>
                 <div class="mobile-block" v-else>
-                    <div class="title">{{ $t("block_why_robo.table_col_1") }}</div>
+                    <div class="title">Why RoboCleaner is better?</div>
                     <carousel :items-to-show="1" :autoplay="5000">
                         <slide v-for="(item, index) in items" :key="index">
                             <div class="slide-row">
-                                <div class="brief">{{ $t("block_why_robo." + item.title) }}</div>
-                                <div class="desc">{{ $t("block_why_robo." + item.desc) }}</div>
+                                <div class="brief">{{ item.title }}</div>
+                                <div class="desc">{{ item.desc }}</div>
                             </div>
                             <div class="slide-row">
                                 <div class="row">
                                     <div class="col-6">
                                         <div class="img">
                                             <img src="@/assets/img/block-why-robo/col1.webp"
-                                                 :alt='$t("block_why_robo.table_col_2")'>
+                                                 alt="Сommon solutions">
                                         </div>
-                                        <span>{{ $t("block_why_robo.table_col_2") }}</span>
+                                        <span>Сommon solutions</span>
                                     </div>
                                     <div class="col-6">
                                         <div class="img">
                                             <img src="@/assets/img/block-why-robo/col2.webp"
-                                                 :alt='$t("block_why_robo.table_col_2")'>
+                                                 alt="RoboCleaner">
                                         </div>
-                                        <span>{{ $t("block_why_robo.table_col_3") }}</span>
+                                        <span>RoboCleaner</span>
                                     </div>
                                     <div class="col-6">
                                         <span class="status-success"
-                                              v-if="item.param_1 === 1">{{ $t("block_why_robo.good") }}</span>
+                                              v-if="item.param_1 === 1">Good</span>
                                         <span class="status-warn"
-                                              v-else-if="item.param_1 === 2">{{ $t("block_why_robo.average") }}</span>
+                                              v-else-if="item.param_1 === 2">Average</span>
                                         <span class="status-error"
-                                              v-else-if="item.param_1 === 3">{{ $t("block_why_robo.no") }}</span>
+                                              v-else-if="item.param_1 === 3">No</span>
                                     </div>
                                     <div class="col-6">
                                         <span class="status-success"
-                                              v-if="item.param_2 === 1">{{ $t("block_why_robo.good") }}</span>
+                                              v-if="item.param_2 === 1">Good</span>
                                         <span class="status-warn"
-                                              v-else-if="item.param_2 === 2">{{ $t("block_why_robo.average") }}</span>
+                                              v-else-if="item.param_2 === 2">Average</span>
                                         <span class="status-error"
-                                              v-else-if="item.param_2 === 3">{{ $t("block_why_robo.no") }}</span>
+                                              v-else-if="item.param_2 === 3">No</span>
                                     </div>
                                 </div>
                             </div>
@@ -113,14 +101,42 @@ export default {
     name: "BlockWhyRobo",
     data() {
         const items = [
-            {title: "title_1", desc: "desc_1", param_1: 1, param_2: 1},
-            {title: "title_2", desc: "desc_2", param_1: 2, param_2: 1},
-            {title: "title_3", desc: "desc_3", param_1: 2, param_2: 1},
-            {title: "title_4", desc: "desc_4", param_1: 2, param_2: 1},
-            {title: "title_5", desc: "desc_5", param_1: 2, param_2: 1},
-            {title: "title_6", desc: "desc_6", param_1: 2, param_2: 1},
-            // {title:"title_7",desc:"desc_7",param_1:2,param_2: 1},
-            // {title: "title_8", desc: "desc_8", param_1: 3, param_2: 1},
+            {
+                title: "All-in-one device toolkit",
+                desc: "Cleaner, compressor, contact manager, and system insights in one app.",
+                param_1: 1,
+                param_2: 1
+            },
+            {
+                title: "AI-powered smart cleaning",
+                desc: "Finds and removes junk files, duplicates, and unnecessary data for you.",
+                param_1: 2,
+                param_2: 1
+            },
+            {
+                title: "High-quality compression",
+                desc: "Reduce file size while preserving visual quality.",
+                param_1: 2,
+                param_2: 1
+            },
+            {
+                title: "Boost your iPhone performance",
+                desc: "More free space = faster, smoother device.",
+                param_1: 2,
+                param_2: 1
+            },
+            {
+                title: "Real-time device insights",
+                desc: "Check storage, memory usage, battery status, and internet speed anytime.",
+                param_1: 2,
+                param_2: 1
+            },
+            {
+                title: "Privacy-first approach",
+                desc: "Your data stays on your device. No unnecessary uploads or tracking.",
+                param_1: 2,
+                param_2: 1
+            },
         ]
         return {
             items,

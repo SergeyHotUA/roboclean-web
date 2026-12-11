@@ -10,8 +10,8 @@
           </div>
           <div class="col-xl-8 col-lg-8 col-md-8 col-sm-8 col-12">
             <div class="text-block">
-              <div class="title">{{ $t("page_contact.title") }}</div>
-              <div class="desc">{{ $t("page_contact.desc") }}</div>
+              <div class="title">We`d love to hear from you!</div>
+              <div class="desc">Whether you have a question about features, trial, pricing, or anything else, our team is ready to answer all your questions.</div>
               <a href="mailto:yavorsky.team@gmail.com" class="button">yavorsky.team@gmail.com</a>
             </div>
           </div>

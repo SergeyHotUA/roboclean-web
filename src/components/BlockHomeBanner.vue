@@ -5,17 +5,17 @@
                 <div class="row">
                     <div class="col-xl-7 col-lg-7 main-top-block">
                         <div class="banner">
-                            <h2 v-html='$t("block_home_banner.title")'></h2>
-                            <h4 v-html='$t("block_home_banner.desc")'></h4>
+                            <h2 v-html="'ROBOCLEANER<br>Clean Your iPhone in Seconds'"></h2>
+                            <h4>Free up storage, remove duplicates, and speed up your device with AI-powered cleaning.</h4>
                             <block-link-app></block-link-app>
                             <div
-                                    :style="{ backgroundImage: `url(${imgIphone[$i18n.locale]})`}"
+                                    :style="{ backgroundImage: `url(${imgIphone})`}"
                                     class="bg_iphone"></div>
                         </div>
                     </div>
                     <div class="col-xl-5 col-lg-5 d-none d-xl-block d-lg-block">
                         <div
-                                :style="{ backgroundImage: `url(${imgIphone[$i18n.locale]})`}"
+                                :style="{ backgroundImage: `url(${imgIphone})`}"
                                 class="bg_iphone"></div>
                     </div>
                 </div>
@@ -27,24 +27,24 @@
             <div class="container">
                 <div class="features-web">
                     <ul>
-                        <li>{{ $t("block_home_banner.feature_item_1") }}</li>
-<!--                        <li>{{ $t("block_home_banner.feature_item_2") }}</li>-->
-                        <li>{{ $t("block_home_banner.feature_item_3") }}</li>
-                        <li>{{ $t("block_home_banner.feature_item_4") }}</li>
-                        <li>{{ $t("block_home_banner.feature_item_5") }}</li>
-                        <li>{{ $t("block_home_banner.feature_item_6") }}</li>
+                        <li>Reclaim valuable storage space</li>
+<!--                        <li>AdBlocker</li>-->
+                        <li>Compress without quality loss</li>
+                        <li>Keep only your best memories</li>
+                        <li>Boost iPhone performance</li>
+                        <li>Remove duplicate photos & videos</li>
                     </ul>
                 </div>
                 <div class="features-mob">
                     <ul>
-                        <li>{{ $t("block_home_banner.feature_item_1") }}</li>
-<!--                        <li>{{ $t("block_home_banner.feature_item_2") }}</li>-->
-                        <li>{{ $t("block_home_banner.feature_item_6") }}</li>
-                        <li>{{ $t("block_home_banner.feature_item_4") }}</li>
+                        <li>Reclaim valuable storage space</li>
+<!--                        <li>AdBlocker</li>-->
+                        <li>Remove duplicate photos & videos</li>
+                        <li>Keep only your best memories</li>
                     </ul>
                     <ul>
-                        <li>{{ $t("block_home_banner.feature_item_5") }}</li>
-                        <li>{{ $t("block_home_banner.feature_item_3") }}</li>
+                        <li>Boost iPhone performance</li>
+                        <li>Compress without quality loss</li>
 
                     </ul>
                 </div>
@@ -52,8 +52,8 @@
         </div>
         <div class="container">
             <div class="block-about-inner">
-                <div class="title">{{ $t("block_home_banner.feature_title") }}</div>
-                <p>{{ $t("block_home_banner.feature_desc") }}</p>
+                <div class="title">Powerful AI Cleaner</div>
+                <p>RoboCleaner is an AI-powered iPhone cleaner that helps you free up space, remove unnecessary files, and keep your device running smoothly.</p>
                 <block-link-app></block-link-app>
             </div>
         </div>
@@ -64,8 +64,7 @@
 import BlockLinkApp from "@/components/BlockLinkApp.vue"
 import {ref} from "vue"
 
-import imgIphone_en from "@/assets/img/lang/en/iphone.webp"
-import imgIphone_es from "@/assets/img/lang/es/iphone.webp"
+import imgIphone from "@/assets/img/lang/en/iphone.webp"
 
 export default {
     name: "BlockHomeBanner",
@@ -80,10 +79,7 @@ export default {
 
         return {
             isFeatureActive,
-            imgIphone: {
-                en: imgIphone_en,
-                es: imgIphone_es
-            }
+            imgIphone
         };
     }
 }

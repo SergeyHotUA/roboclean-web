@@ -1,15 +1,15 @@
 <template>
     <div class="block-screenshots bg_blue" id="block_screenshots">
         <div class="block-screenshots-inner">
-            <div class="title">{{ $t("block_screenshots.title") }}</div>
-            <p>{{ $t("block_screenshots.desc") }}</p>
+            <div class="title">RoboCleaner screenshots</div>
+            <p>Because a picture is worth a thousand words</p>
             <div class="controls">
                 <button @click="prev" class="btn-prev"></button>
                 <button @click="next" class="btn-next"></button>
             </div>
             <carousel ref="carousel" :settings="carousel_conf.settings" :breakpoints="carousel_conf.breakpoints">
                 <slide v-for="(item, index) in items" :key="index">
-                    <img :src="item.src[$i18n.locale]" alt="robocleaner">
+                    <img :src="item" alt="robocleaner">
                 </slide>
             </carousel>
         </div>
@@ -20,39 +20,29 @@
 import 'vue3-carousel/dist/carousel.css'
 import {Carousel, Slide} from 'vue3-carousel'
 
-import slide_01_en from "@/assets/img/lang/en/slider/slide_01.webp"
-import slide_02_en from "@/assets/img/lang/en/slider/slide_02.webp"
-import slide_03_en from "@/assets/img/lang/en/slider/slide_03.webp"
-import slide_04_en from "@/assets/img/lang/en/slider/slide_04.webp"
-import slide_05_en from "@/assets/img/lang/en/slider/slide_05.webp"
-import slide_06_en from "@/assets/img/lang/en/slider/slide_06.webp"
-import slide_07_en from "@/assets/img/lang/en/slider/slide_07.webp"
-import slide_08_en from "@/assets/img/lang/en/slider/slide_08.webp"
-import slide_09_en from "@/assets/img/lang/en/slider/slide_09.webp"
-
-import slide_01_es from "@/assets/img/lang/es/slider/slide_01.webp"
-import slide_02_es from "@/assets/img/lang/es/slider/slide_02.webp"
-import slide_03_es from "@/assets/img/lang/es/slider/slide_03.webp"
-import slide_04_es from "@/assets/img/lang/es/slider/slide_04.webp"
-import slide_05_es from "@/assets/img/lang/es/slider/slide_05.webp"
-import slide_06_es from "@/assets/img/lang/es/slider/slide_06.webp"
-import slide_07_es from "@/assets/img/lang/es/slider/slide_07.webp"
-import slide_08_es from "@/assets/img/lang/es/slider/slide_08.webp"
-import slide_09_es from "@/assets/img/lang/es/slider/slide_09.webp"
+import slide_01 from "@/assets/img/lang/en/slider/slide_01.webp"
+import slide_02 from "@/assets/img/lang/en/slider/slide_02.webp"
+import slide_03 from "@/assets/img/lang/en/slider/slide_03.webp"
+import slide_04 from "@/assets/img/lang/en/slider/slide_04.webp"
+import slide_05 from "@/assets/img/lang/en/slider/slide_05.webp"
+import slide_06 from "@/assets/img/lang/en/slider/slide_06.webp"
+import slide_07 from "@/assets/img/lang/en/slider/slide_07.webp"
+import slide_08 from "@/assets/img/lang/en/slider/slide_08.webp"
+import slide_09 from "@/assets/img/lang/en/slider/slide_09.webp"
 
 export default {
     name: "BlockScreenshots",
     data() {
         const items = [
-            {src: {en: slide_01_en, es: slide_01_es}},
-            {src: {en: slide_02_en, es: slide_02_es}},
-            {src: {en: slide_03_en, es: slide_03_es}},
-            {src: {en: slide_04_en, es: slide_04_es}},
-            {src: {en: slide_05_en, es: slide_05_es}},
-            {src: {en: slide_06_en, es: slide_06_es}},
-            {src: {en: slide_07_en, es: slide_07_es}},
-            {src: {en: slide_08_en, es: slide_08_es}},
-            {src: {en: slide_09_en, es: slide_09_es}},
+            slide_01,
+            slide_02,
+            slide_03,
+            slide_04,
+            slide_05,
+            slide_06,
+            slide_07,
+            slide_08,
+            slide_09,
         ]
         const carousel_conf = {
             settings: {

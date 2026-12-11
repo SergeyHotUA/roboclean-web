@@ -3,7 +3,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div>
-                    <div class="title">{{ $t("footer.title") }}</div>
+                    <div class="title">Our Products</div>
                     <a class="brief" href="https://apps.apple.com/us/app/adblocker-protection/id1587657245">
                         <img src="@/assets/img/footer_brief.webp" alt="AdBlocker">
                         <span>AdBlocker</span>
@@ -11,7 +11,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xl-8 col-lg-8 col-md-8 col-sm-8 col-12">
-                        <div class="desc">{{ $t("footer.desc") }}</div>
+                        <div class="desc">The best iOS ad blocker for Safari browser. AdBlocker is able to eliminate all kinds of ads in Safari, protect your privacy, and reduce page loading times.</div>
                     </div>
                     <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
                         <block-link-app :type-prod="2" :footer="true"></block-link-app>
@@ -24,20 +24,20 @@
                             <div class="icons">
                                 <ul>
                                     <li>
-                                        <img src="@/assets/img/footer-ico-1.webp" :alt='$t("footer.icon_1")'>
-                                        <span>{{ $t("footer.icon_1") }}</span>
+                                        <img src="@/assets/img/footer-ico-1.webp" alt="Block websites with suspicious materials">
+                                        <span>Block websites with suspicious materials</span>
                                     </li>
                                     <li>
-                                        <img src="@/assets/img/footer-ico-2.webp" :alt='$t("footer.icon_2")'>
-                                        <span>{{ $t("footer.icon_2") }}</span>
+                                        <img src="@/assets/img/footer-ico-2.webp" alt="No more distracting ads">
+                                        <span>No more distracting ads</span>
                                     </li>
                                     <li>
-                                        <img src="@/assets/img/footer-ico-4.webp" :alt='$t("footer.icon_3")'>
-                                        <span>{{ $t("footer.icon_3") }}</span>
+                                        <img src="@/assets/img/footer-ico-4.webp" alt="Save battery life with blocker">
+                                        <span>Save battery life with blocker</span>
                                     </li>
                                     <li>
-                                        <img src="@/assets/img/footer-ico-3.webp" :alt='$t("footer.icon_4")'>
-                                        <span>{{ $t("footer.icon_4") }}</span>
+                                        <img src="@/assets/img/footer-ico-3.webp" alt="Block websites with malware">
+                                        <span>Block websites with malware</span>
                                     </li>
                                 </ul>
                             </div>
@@ -46,18 +46,18 @@
                             <div class="sub_menu">
                                 <ul>
                                     <li>
-                                        <router-link :to="{name: 'TermsOfUse', params:{locale:$i18n.locale}}">
-                                            {{ $t("menu.terms_of_use") }}
+                                        <router-link :to="{name: 'TermsOfUse'}">
+                                            Terms of use
                                         </router-link>
                                     </li>
                                     <li>
-                                        <router-link :to="{name: 'Privacy', params:{locale:$i18n.locale}}">
-                                            {{ $t("menu.privacy") }}
+                                        <router-link :to="{name: 'Privacy'}">
+                                            Privacy policy
                                         </router-link>
                                     </li>
                                     <li>
-                                        <router-link :to="{name: 'Contact', params:{locale:$i18n.locale}}">
-                                            {{ $t("menu.contact") }}
+                                        <router-link :to="{name: 'Contact'}">
+                                            Contact
                                         </router-link>
                                     </li>
                                 </ul>

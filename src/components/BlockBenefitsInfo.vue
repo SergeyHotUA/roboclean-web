@@ -3,18 +3,18 @@
         <div class="row">
             <div class="col-xl-3">
                 <div class="block-benefits_info__img"
-                     :style="{ backgroundImage: `url(${imgIphone[$i18n.locale]})`}"></div>
+                     :style="{ backgroundImage: `url(${imgIphone})`}"></div>
             </div>
             <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12">
                 <div class="block-benefits_info__content" id="block_plans">
                     <div class="list">
                         <div class="item item-head">
-                            <div>{{ $t("block_benefits.benefits") }}</div>
-                            <div>{{ $t("block_benefits.free") }}</div>
-                            <div>{{ $t("block_benefits.professional") }}</div>
+                            <div>BENEFITS</div>
+                            <div>FREE</div>
+                            <div>PROFESSIONAL</div>
                         </div>
                         <div class="item" v-for="(item, index) in items" :key="index">
-                            <div>{{ $t("block_benefits." + item.title) }}</div>
+                            <div>{{ item.title }}</div>
                             <div><span class="icon ic-done" v-if="item.col_1"></span></div>
                             <div><span class="icon ic-done" v-if="item.col_2"></span></div>
                         </div>
@@ -53,15 +53,14 @@
     <div class="block-download-buttons">
         <div class="block-download-buttons-inner">
             <block-link-app></block-link-app>
-            <p>{{ $t("block_benefits.download_brief") }}</p>
+            <p>Start 3-day free trial</p>
         </div>
     </div>
 </template>
 
 <script>
 import BlockLinkApp from "@/components/BlockLinkApp.vue";
-import imgIphone_en from "@/assets/img/lang/en/benefits_info/phone1.webp";
-import imgIphone_es from "@/assets/img/lang/es/benefits_info/phone1.webp";
+import imgIphone from "@/assets/img/lang/en/benefits_info/phone1.webp";
 
 export default {
     name: "BlockBenefitsInfo",
@@ -70,25 +69,18 @@ export default {
     },
     data() {
         const items = [
-            {title: "title_1", col_1: false, col_2: true},
-            {title: "title_2", col_1: false, col_2: true},
-            {title: "title_3", col_1: true, col_2: true},
-            {title: "title_4", col_1: true, col_2: true},
-            // {title: "title_5", col_1: false, col_2: true},
-            {title: "title_6", col_1: true, col_2: true},
-            {title: "title_7", col_1: false, col_2: true},
-            {title: "title_8", col_1: false, col_2: true},
-            {title: "title_9", col_1: false, col_2: true},
-            // {title:"title_10",col_1:false,col_2: true},
-            // {title:"title_11",col_1:false,col_2: true},
-            // {title:"title_12",col_1:true,col_2: true},
+            {title: "Fast Cleaning", col_1: false, col_2: true},
+            {title: "Compress photos & videos", col_1: false, col_2: true},
+            {title: "Checking memory status", col_1: true, col_2: true},
+            {title: "Speed test", col_1: true, col_2: true},
+            {title: "Battery life", col_1: true, col_2: true},
+            {title: "Unlimited space saving", col_1: false, col_2: true},
+            {title: "Cleaning duplicates", col_1: false, col_2: true},
+            {title: "Unlimited delition  of useless photos", col_1: false, col_2: true},
         ]
         return {
             items,
-            imgIphone: {
-                en: imgIphone_en,
-                es: imgIphone_es
-            }
+            imgIphone
         };
     },
 }

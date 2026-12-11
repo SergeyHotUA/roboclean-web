@@ -1,37 +1,37 @@
 <template>
-    <div class="block-benefits" v-if="'en' === $i18n.locale">
+    <div class="block-benefits">
         <div class="container">
             <div class="block-benefits-inner">
                 <div class="benefits_list"
-                     :style="screenWidth > 768 ? { backgroundImage: `url(${imgIphone[$i18n.locale]})`} : null">
+                     :style="screenWidth > 768 ? { backgroundImage: `url(${imgIphone})`} : null">
                     <div class="item">
                         <div class="item-inner">
-                            <img src="@/assets/img/benefits/icon_01.webp" :alt='$t("block_benefits.item_1")'>
-                            <div class="title">{{ $t("block_benefits.item_1") }}</div>
+                            <img src="@/assets/img/benefits/icon_01.webp" alt="Save storage space">
+                            <div class="title">Save storage space</div>
                         </div>
                     </div>
                     <div class="item">
                         <div class="item-inner">
-                            <img src="@/assets/img/benefits/icon_04.webp" :alt='$t("block_benefits.item_4")'>
-                            <div class="title">{{ $t("block_benefits.item_4") }}</div>
+                            <img src="@/assets/img/benefits/icon_04.webp" alt="Clear contacts">
+                            <div class="title">Clear contacts</div>
                         </div>
                     </div>
                     <div class="item">
                         <div class="item-inner">
-                            <img src="@/assets/img/benefits/icon_03.webp" :alt='$t("block_benefits.item_3")'>
-                            <div class="title">{{ $t("block_benefits.item_3") }}</div>
+                            <img src="@/assets/img/benefits/icon_03.webp" alt="Compress photos & videos">
+                            <div class="title">Compress photos & videos</div>
                         </div>
                     </div>
                     <div class="item">
                         <div class="item-inner">
-                            <img src="@/assets/img/benefits/icon_02.webp" :alt='$t("block_benefits.item_2")'>
-                            <div class="title">{{ $t("block_benefits.item_2") }}</div>
+                            <img src="@/assets/img/benefits/icon_02.webp" alt="Delete useless photos">
+                            <div class="title">Delete useless photos</div>
                         </div>
                     </div>
                     <div class="item">
                         <div class="item-inner">
-                            <img src="@/assets/img/benefits/icon_05.webp" :alt='$t("block_benefits.item_5")'>
-                            <div class="title">{{ $t("block_benefits.item_5") }}</div>
+                            <img src="@/assets/img/benefits/icon_05.webp" alt="Remove large videos">
+                            <div class="title">Remove large videos</div>
                         </div>
                     </div>
                 </div>
@@ -41,17 +41,13 @@
 </template>
 
 <script>
-import imgIphone_en from "@/assets/img/lang/en/benefits/iphone_12_pro.webp"
-import imgIphone_es from "@/assets/img/lang/es/benefits/iphone_12_pro.webp"
+import imgIphone from "@/assets/img/lang/en/benefits/iphone_12_pro.webp"
 
 export default {
     name: "BlockBenefits",
     data() {
         return {
-            imgIphone: {
-                en: imgIphone_en,
-                es: imgIphone_es
-            },
+            imgIphone,
             screenWidth: 0,
         }
     },

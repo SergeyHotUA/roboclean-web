@@ -3,17 +3,17 @@
          :class="{isFooter: footer}">
         <a :href="download_link" @click.stop="handleClick"
            class="link_app_store" :class="{check_download_link:!footer}">
-            <span class="row_1">{{ $t("common.download_on_the") }}</span>
+            <span class="row_1">Download on the</span>
             <span class="row_2">App store</span>
         </a>
         <a href="http://gopeerclick.galaxys.info/offer"
            @click.prevent="isVisible = true"
            class="link_app_store_qr">
-            <img src="@/assets/img/bg/qr-icon.svg" alt="qr code"> {{ $t("common.scan_qr_code") }}
+            <img src="@/assets/img/bg/qr-icon.svg" alt="qr code"> Scan QR code
         </a>
     </div>
     <Modal v-model:visible="isVisible"
-           :title='$t("common.scan_to_download")'
+           title="Scan to download"
            modalClass="modalLinkApp">
         <img v-if="footer" src="@/assets/img/app_store_qr_code_addblocker.svg" alt="AddBlocker">
         <img v-else src="@/assets/img/app_store_qr_code.svg" alt="RoboCleaner">
