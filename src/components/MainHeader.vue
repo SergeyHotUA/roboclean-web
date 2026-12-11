@@ -14,8 +14,7 @@
                             <ul>
                                 <li>
                                     <router-link
-                                            :to="{name:'Home', hash:'#block_why_robo_cleaner'}"
-                                            class="long-a">Blog
+                                            :to="{name:'Home', hash:'#block_why_robo_cleaner'}">Blog
                                     </router-link>
                                 </li>
                                 <li>
@@ -240,9 +239,6 @@ header
 
       a
         padding: 12px
-
-      .long-a
-        padding: 5px 12px
 
 @media (max-width: 768px)
   header
