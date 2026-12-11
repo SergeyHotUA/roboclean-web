@@ -13,14 +13,14 @@
                         <div class="top-menu">
                             <ul>
                                 <li>
-                                    <router-link :to="{name:'Contact'}">
-                                        Contacts
+                                    <router-link
+                                            :to="{name:'Home', hash:'#block_why_robo_cleaner'}"
+                                            class="long-a">Blog
                                     </router-link>
                                 </li>
                                 <li>
-                                    <router-link
-                                            :to="{name:'Home', hash:'#block_why_robo_cleaner'}"
-                                            class="long-a">Why RoboCleaner
+                                    <router-link :to="{name:'Contact'}">
+                                        Contacts
                                     </router-link>
                                 </li>
                                 <li  v-if="false">
@@ -61,14 +61,14 @@
                     <div class="collapse" :class="{show:isOpenMobileMenu}">
                         <ul>
                             <li @click="isOpenMobileMenu = false">
-                                <router-link :to="{name:'Contact'}">
-                                    Contacts
+                                <router-link
+                                        :to="{name:'Home', hash:'#block_why_robo_cleaner'}">
+                                    Blog
                                 </router-link>
                             </li>
                             <li @click="isOpenMobileMenu = false">
-                                <router-link
-                                        :to="{name:'Home', hash:'#block_why_robo_cleaner'}">
-                                    Why RoboCleaner
+                                <router-link :to="{name:'Contact'}">
+                                    Contacts
                                 </router-link>
                             </li>
                             <li @click="isOpenMobileMenu = false">
