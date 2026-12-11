@@ -4,19 +4,14 @@
       <div class="block-term-of-use-inner">
         <h1 class="title">Terms of use</h1>
         <ul class="content">
-          <li>You can subscribe for a premium account with unlimited and no ads.</li>
-          <li>Subscription is from $1.99/week.</li>
-<!--          <li>You can subscribe for a premium account with unlimited and no ads.</li>-->
-          <li>All prices are subject to change without notification.
-We occasionally run promotion prices as incentives or limited time opportunities for qualifying purchases made during the promotional time period.
-Due to the time sensitive and promotional nature of these events we are unable to offer price protection or retroactive discounts or refunds for previous purchases in the event of a price reduction or promotional offering.</li>
-          <li>Payment will be charged to the iTunes account at confirmation of purchase.</li>
+          <li>Subscribe to Premium for unlimited access.</li>
+          <li>Subscription plans are available at different prices.</li>
+          <li>All prices may change without notice. From time to time, we may offer promotional prices for a limited period. Due to the time-sensitive nature of these promotions, we cannot offer retroactive discounts or refunds for previous purchases.</li>
+          <li>Payment will be charged to your Apple ID upon confirmation of purchase.</li>
           <li>Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period.</li>
-          <li>Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal.</li>
-          <li>Subscriptions may be managed by the user and auto renewal may be turned off by going to the user's iTunes Account Settings after purchase.</li>
-          <li>No cancellation of the current subscription is allowed during the active subscription period.</li>
-          <li>You may turn off the auto-renewal of your subscription via your itunes Account Settings.
-However, you are not able to cancel the current subscription during its active period.</li>
+          <li>Manage subscriptions in your Apple ID settings.</li>
+          <li>Current subscription cannot be canceled during the active period.</li>
+          <li>You can disable auto-renewal in Apple ID settings, but active subscriptions cannot be canceled.</li>
         </ul>
       </div>
     </div>
