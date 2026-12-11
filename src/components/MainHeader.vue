@@ -13,9 +13,8 @@
                         <div class="top-menu">
                             <ul>
                                 <li>
-                                    <router-link
-                                            :to="{name:'Home', hash:'#block_screenshots'}">
-                                        Screenshots
+                                    <router-link :to="{name:'Contact'}">
+                                        Contacts
                                     </router-link>
                                 </li>
                                 <li>
@@ -62,9 +61,8 @@
                     <div class="collapse" :class="{show:isOpenMobileMenu}">
                         <ul>
                             <li @click="isOpenMobileMenu = false">
-                                <router-link
-                                        :to="{name:'Home', hash:'#block_screenshots'}">
-                                    Screenshots
+                                <router-link :to="{name:'Contact'}">
+                                    Contacts
                                 </router-link>
                             </li>
                             <li @click="isOpenMobileMenu = false">
