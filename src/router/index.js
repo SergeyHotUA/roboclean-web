@@ -21,14 +21,6 @@ const routes = [
         name: "TermsOfUse",
         component: () => import("@/views/PageTermsOfUse.vue"),
     },
-    {
-        path: "/:locale(en|es)/:pathMatch(.*)*",
-        redirect: to => {
-            const rest = to.params.pathMatch
-            const path = Array.isArray(rest) ? rest.join("/") : (rest || "")
-            return "/" + path
-        }
-    },
 ];
 
 const router = createRouter({
