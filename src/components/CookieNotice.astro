@@ -1,0 +1,55 @@
+<dialog id="cookie-agreement" class="cookie-agreement">
+  <p class="cookie-title">Privacy</p>
+  <p class="cookie-desc">
+    We use cookies to deliver you the best browsing experience, serve personalized ads or content,
+    and analyze our traffic. By clicking "Accept all cookies", you consent to our use of cookies.
+  </p>
+  <button type="button" class="accept">Accept all cookies</button>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("cookie-agreement");
+  const accepted = document.cookie.split("; ").includes("coolie_is_accept=1");
+  if (dialog instanceof HTMLDialogElement && !accepted) dialog.showModal();
+
+  dialog?.querySelector(".accept")?.addEventListener("click", () => {
+    document.cookie = "coolie_is_accept=1; max-age=31536000; path=/; SameSite=Lax";
+    if (dialog instanceof HTMLDialogElement) dialog.close();
+  });
+</script>
+
+<style is:global lang="scss">
+  .cookie-agreement {
+    border: 0;
+    border-radius: 16px;
+    max-width: 560px;
+    padding: 16px;
+    width: calc(100% - 32px);
+
+    .cookie-title {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .cookie-desc {
+      font-size: 16px;
+      margin: 0 0 30px;
+    }
+
+    .accept {
+      background: #7d6be5;
+      border: 0.5px solid #4a3e93;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(3, 7, 45, 0.29);
+      color: white;
+      display: block;
+      margin: auto;
+      padding: 8px 36px;
+    }
+  }
+
+  .cookie-agreement::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+  }
+</style>

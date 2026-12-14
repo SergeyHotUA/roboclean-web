@@ -1,0 +1,68 @@
+---
+import "../styles/blocks/home-banner.sass";
+import iphone from "../assets/img/home/iphone.webp";
+import { assetUrl } from "../lib/assetUrl";
+import StoreLinks from "./StoreLinks.astro";
+
+const iphoneUrl = assetUrl(iphone);
+---
+
+<div class="main-top">
+  <div class="main-top-bg">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-7 col-lg-7 main-top-block">
+          <div class="banner">
+            <h2>ROBOCLEANER<br />Clean Your iPhone in Seconds</h2>
+            <h4>Free up storage, remove duplicates, and speed up your device with AI-powered cleaning.</h4>
+            <StoreLinks />
+            <div class="bg_iphone" style={`background-image: url('${iphoneUrl}')`}></div>
+          </div>
+        </div>
+        <div class="col-xl-5 col-lg-5 d-none d-xl-block d-lg-block">
+          <div class="bg_iphone" style={`background-image: url('${iphoneUrl}')`}></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="block-about">
+  <div class="features" data-feature-toggle>
+    <div class="container">
+      <div class="features-web">
+        <ul>
+          <li>Reclaim valuable storage space</li>
+          <li>Compress without quality loss</li>
+          <li>Keep only your best memories</li>
+          <li>Boost iPhone performance</li>
+          <li>Remove duplicate photos & videos</li>
+        </ul>
+      </div>
+      <div class="features-mob">
+        <ul>
+          <li>Reclaim valuable storage space</li>
+          <li>Remove duplicate photos & videos</li>
+          <li>Keep only your best memories</li>
+        </ul>
+        <ul>
+          <li>Boost iPhone performance</li>
+          <li>Compress without quality loss</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="block-about-inner">
+      <div class="title">Powerful AI Cleaner</div>
+      <p>RoboCleaner is an AI-powered iPhone cleaner that helps you free up space, remove unnecessary files, and keep your device running smoothly.</p>
+      <StoreLinks />
+    </div>
+  </div>
+</div>
+
+<script>
+  const features = document.querySelector("[data-feature-toggle]");
+  if (features) {
+    window.setInterval(() => features.classList.toggle("active"), 2000);
+  }
+</script>

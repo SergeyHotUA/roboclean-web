@@ -1,0 +1,279 @@
+---
+import apple from "../assets/img/apple.svg";
+import qrIcon from "../assets/img/bg/qr-icon.svg";
+import qrRobocleaner from "../assets/img/app_store_qr_code.svg";
+import qrAdblocker from "../assets/img/app_store_qr_code_addblocker.svg";
+
+interface Props {
+  footer?: boolean;
+}
+
+const { footer = false } = Astro.props;
+const downloadHref = footer
+  ? "https://apps.apple.com/us/app/adblocker-protection/id1587657245"
+  : "http://gopeerclick.galaxys.info/offer";
+const qr = footer ? qrAdblocker : qrRobocleaner;
+const qrAlt = footer ? "AdBlocker" : "RoboCleaner";
+
+function srcOf(asset: string | { src: string }) {
+  return typeof asset === "string" ? asset : asset.src;
+}
+---
+
+<div class:list={["link_app", { isFooter: footer }]}>
+  <a
+    href={downloadHref}
+    class:list={["link_app_store", { check_download_link: !footer }]}
+    data-store-link={footer ? undefined : "robocleaner"}
+    style={`background-image: url(${srcOf(apple)})`}
+  >
+    <span class="row_1">Download on the</span>
+    <span class="row_2">App store</span>
+  </a>
+  <a href="#scan-qr" class="link_app_store_qr" data-qr-open>
+    <img src={srcOf(qrIcon)} alt="" /> Scan QR code
+  </a>
+  <dialog class="qr-dialog">
+    <form method="dialog">
+      <button type="submit" aria-label="Close">Close</button>
+    </form>
+    <p>Scan to download</p>
+    <img src={srcOf(qr)} alt={qrAlt} />
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll("[data-store-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (link.getAttribute("href") === "http://gopeerclick.galaxys.info/offer") {
+        event.preventDefault();
+        window.location.href = "https://apps.apple.com/us/app/robocleaner/id1603385704";
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-qr-open]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const dialog = link.parentElement?.querySelector("dialog");
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+</script>
+
+<style is:global lang="scss">
+  .link_app {
+    a {
+      border-radius: 5px;
+      box-shadow: 0 0 7px rgba(3, 7, 45, 0.29);
+      height: 56px;
+      display: inline-block;
+      text-align: center;
+      vertical-align: middle;
+      width: 198px;
+
+      &:hover {
+        text-decoration: none;
+      }
+
+      &:first-child {
+        margin-right: 24px;
+      }
+    }
+
+    .link_app_store {
+      background-color: black;
+      background-repeat: no-repeat;
+      background-position: 18px center;
+      background-size: auto 62%;
+      padding-left: 50px;
+      padding-top: 3px;
+
+      span {
+        display: block;
+        color: white;
+        font-weight: 500;
+      }
+
+      .row_1 {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .row_2 {
+        font-size: 23px;
+        line-height: 1.1;
+      }
+    }
+
+    &.isFooter .link_app_store {
+      background-position: 8px center;
+      padding-left: 22px;
+
+      span {
+        font-weight: 400;
+      }
+
+      .row_1 {
+        font-size: 7px;
+      }
+
+      .row_2 {
+        font-size: 11px;
+      }
+    }
+  }
+
+  .link_app_store_qr,
+  .link_app_store_qr:hover,
+  .link_app_store_qr:active {
+    background-color: rgba(239, 239, 239, 1);
+    color: black !important;
+  }
+
+  .link_app_store_qr {
+    font-size: 21px;
+    padding: 17px;
+    line-height: 22px;
+
+    img {
+      height: 100%;
+      width: auto;
+      vertical-align: middle;
+    }
+  }
+
+  .qr-dialog {
+    border: 0;
+    border-radius: 16px;
+    max-width: 450px;
+    padding: 0 0 32px;
+    text-align: center;
+
+    p {
+      border-bottom: 1px solid black;
+      font-size: 32px;
+      font-weight: 600;
+      margin: 0;
+      padding: 12px;
+    }
+
+    img {
+      border: 7px solid black;
+      border-radius: 20px;
+      margin-top: 32px;
+      max-width: 70%;
+    }
+
+    form {
+      margin: 0;
+    }
+
+    button {
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      float: right;
+      font-weight: 600;
+      margin: 8px 12px 0 0;
+    }
+  }
+
+  .qr-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  @media (max-width: 1200px) {
+    .link_app a {
+      height: 45px;
+      width: 140px;
+
+      &:first-child {
+        margin-right: 16px;
+      }
+    }
+
+    .link_app .link_app_store {
+      background-position: 10px center;
+      padding-left: 30px;
+
+      .row_1 {
+        font-size: 12px;
+      }
+
+      .row_2 {
+        font-size: 19px;
+      }
+    }
+
+    .link_app_store_qr {
+      font-size: 14px;
+      max-width: 187px;
+      padding: 10px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .link_app_store_qr {
+      font-size: 16px;
+      max-width: 140px;
+      padding: 5px;
+      width: 138px;
+
+      img {
+        width: 18px;
+        height: auto;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .link_app a {
+      width: 130px;
+    }
+
+    .link_app .link_app_store {
+      background-position: 6px center;
+      padding-left: 25px;
+      padding-top: 4px;
+
+      .row_1 {
+        font-size: 10px;
+      }
+
+      .row_2 {
+        font-size: 16px;
+      }
+    }
+
+    .link_app .link_app_store_qr {
+      font-size: 14px;
+      padding-right: 0;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .link_app a {
+      height: 39px;
+      margin: 0 4px;
+    }
+
+    .link_app .link_app_store {
+      background-position: 10px center;
+      padding-left: 20px;
+      padding-top: 3px;
+
+      .row_1 {
+        font-size: 9px;
+      }
+
+      .row_2 {
+        font-size: 15px;
+      }
+    }
+
+    .link_app .link_app_store_qr {
+      font-size: 13px;
+    }
+  }
+</style>

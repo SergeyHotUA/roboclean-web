@@ -1,0 +1,24 @@
+local_backend: true
+backend:
+  name: github
+  repo: SergeyHotUA/roboclean-web
+  branch: main
+  base_url: https://auth.roboclean.app
+  auth_endpoint: auth
+publish_mode: editorial_workflow
+media_folder: public/images/blog
+public_folder: /images/blog
+site_url: https://roboclean.app
+collections:
+  - name: blog
+    label: Blog
+    folder: src/content/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Publish date, name: date, widget: datetime }
+      - { label: Cover, name: cover, widget: image, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: true }
+      - { label: Body, name: body, widget: markdown }
