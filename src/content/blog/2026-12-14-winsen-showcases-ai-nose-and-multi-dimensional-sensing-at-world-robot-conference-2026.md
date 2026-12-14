@@ -24,7 +24,7 @@ description: >-
 
   This is where gas sensing, environmental monitoring and AI-powered olfactory sensing can add a new dimension to embodied intelligence.
 date: 2026-12-14T13:16:00.000+02:00
-draft: true
+draft: false
 ---
 **Robots are increasingly being deployed in environments that are dynamic, unpredictable and sometimes hazardous.**
 
