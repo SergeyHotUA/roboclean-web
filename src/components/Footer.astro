@@ -1,0 +1,199 @@
+---
+import StoreLinks from "./StoreLinks.astro";
+import brief from "../assets/img/footer_brief.webp";
+import iconSuspicious from "../assets/img/footer-ico-1.webp";
+import iconAds from "../assets/img/footer-ico-2.webp";
+import iconMalware from "../assets/img/footer-ico-3.webp";
+import iconBattery from "../assets/img/footer-ico-4.webp";
+
+const briefSrc = typeof brief === "string" ? brief : brief.src;
+---
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="title">Our Products</div>
+        <a class="brief" href="https://apps.apple.com/us/app/adblocker-protection/id1587657245">
+          <img src={briefSrc} alt="AdBlocker" />
+          <span>AdBlocker</span>
+        </a>
+      </div>
+      <div class="row">
+        <div class="col-xl-8 col-lg-8 col-md-8 col-sm-8 col-12">
+          <div class="desc">The best iOS ad blocker for Safari browser. AdBlocker is able to eliminate all kinds of ads in Safari, protect your privacy, and reduce page loading times.</div>
+        </div>
+        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+          <StoreLinks footer />
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="row">
+          <div class="col-xl-7 col-lg-7 col-md-7 col-sm-7 col-12">
+            <div class="icons">
+              <ul>
+                <li>
+                  <img src={typeof iconSuspicious === "string" ? iconSuspicious : iconSuspicious.src} alt="" />
+                  <span>Block websites with suspicious materials</span>
+                </li>
+                <li>
+                  <img src={typeof iconAds === "string" ? iconAds : iconAds.src} alt="" />
+                  <span>No more distracting ads</span>
+                </li>
+                <li>
+                  <img src={typeof iconBattery === "string" ? iconBattery : iconBattery.src} alt="" />
+                  <span>Save battery life with blocker</span>
+                </li>
+                <li>
+                  <img src={typeof iconMalware === "string" ? iconMalware : iconMalware.src} alt="" />
+                  <span>Block websites with malware</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xl-5 col-lg-5 col-md-5 col-sm-5 col-12">
+            <div class="sub_menu">
+              <ul>
+                <li><a href="/terms-of-use">Terms of use</a></li>
+                <li><a href="/privacy">Privacy policy</a></li>
+                <li><a href="/contact">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style is:global lang="scss">
+  footer {
+    background-color: #6a6a6a;
+    color: white;
+
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      padding-top: 25px;
+      padding-bottom: 20px;
+    }
+
+    .brief {
+      color: white;
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 10px;
+
+      img {
+        margin-bottom: 6px;
+      }
+    }
+
+    .desc {
+      font-size: 16px;
+      margin-bottom: 35px;
+      max-width: 700px;
+    }
+
+    .link_app {
+      margin: auto;
+      max-width: 220px;
+      text-align: left;
+
+      a {
+        height: 27px;
+        width: 94px;
+
+        &:first-child {
+          margin-right: 15px;
+        }
+      }
+    }
+
+    .link_app_store_qr {
+      font-size: 10px;
+      font-weight: 500;
+      margin-right: 0;
+      padding: 3px 4px;
+
+      img {
+        height: 70%;
+      }
+    }
+
+    .icons ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      max-width: 450px;
+      padding: 0;
+    }
+
+    .icons li {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .icons img,
+    .icons span {
+      display: block;
+    }
+
+    .icons img {
+      height: 42px;
+      margin: auto;
+    }
+
+    .icons span {
+      font-size: 10px;
+      margin: auto;
+      max-width: 100px;
+      text-align: center;
+    }
+
+    .sub_menu {
+      height: 100%;
+      padding-right: 40px;
+
+      ul {
+        align-items: center;
+        display: flex;
+        height: 100%;
+        justify-content: space-evenly;
+        list-style: none;
+        margin: auto;
+        max-width: 450px;
+        padding: 0;
+      }
+
+      a {
+        color: white;
+        font-size: 12px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .footer-bottom {
+    padding-bottom: 20px;
+  }
+
+  @media (max-width: 768px) {
+    footer .icons img {
+      height: 24px;
+      width: 24px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    footer .icons {
+      display: none;
+    }
+
+    footer .desc {
+      margin-bottom: 24px;
+    }
+  }
+</style>

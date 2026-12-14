@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getPublishedPosts } from "../../lib/posts";
+
+const posts = await getPublishedPosts();
+---
+
+<Base title="Blog — RoboCleaner" description="Guides and updates on freeing up space and keeping an iPhone running smoothly.">
+  <section class="page">
+    <div class="container">
+      <h1>Blog</h1>
+      {posts.length === 0 ? (
+        <p>Posts will show up here after they are published.</p>
+      ) : (
+        <ul class="blog-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" })}
+              </time>
+              {post.data.draft && <span class="draft-label">Draft</span>}
+              <p>{post.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

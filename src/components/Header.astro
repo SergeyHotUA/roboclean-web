@@ -1,0 +1,245 @@
+---
+import logo from "../assets/img/logo.svg";
+import menuIcon from "../assets/img/header_menu_btn.svg";
+import menuIconActive from "../assets/img/header_menu_btn_active.svg";
+
+const pathname = Astro.url.pathname;
+const logoSrc = typeof logo === "string" ? logo : logo.src;
+
+function current(href: string) {
+  const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  return active ? "page" : undefined;
+}
+---
+
+<header>
+  <div class="container">
+    <div class="header-desktop">
+      <div class="row">
+        <div class="col-lg-3 col-md-3">
+          <a href="/" class="logo">
+            <img src={logoSrc} class="img-fluid" alt="RoboCleaner" />
+            <span>RoboCleaner</span>
+          </a>
+        </div>
+        <div class="col-lg-9 col-md-9">
+          <div class="top-menu">
+            <ul>
+              <li><a href="/blog" aria-current={current("/blog")}>Blog</a></li>
+              <li><a href="/contact" aria-current={current("/contact")}>Contacts</a></li>
+              <li>
+                <a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-mobile">
+      <a class="logo" href="/">
+        <img src={logoSrc} class="img-fluid" alt="RoboCleaner" />
+        <span>RoboCleaner</span>
+      </a>
+      <div class="mobile-top-menu">
+        <nav class="navbar navbar-dark">
+          <button
+            id="menu-toggle"
+            class="navbar-toggler"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </nav>
+        <div id="mobile-menu" class="collapse">
+          <ul>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/contact">Contacts</a></li>
+            <li><a href="/#block_subscribe">Subscribe</a></li>
+            <li>
+              <a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script define:vars={{ menuIcon: typeof menuIcon === "string" ? menuIcon : menuIcon.src, menuIconActive: typeof menuIconActive === "string" ? menuIconActive : menuIconActive.src }}>
+  const button = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const icon = button?.querySelector(".navbar-toggler-icon");
+
+  button?.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    menu?.classList.toggle("show", !open);
+    if (icon instanceof HTMLElement) {
+      icon.style.backgroundImage = `url(${open ? menuIcon : menuIconActive})`;
+    }
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      button?.setAttribute("aria-expanded", "false");
+      menu.classList.remove("show");
+      if (icon instanceof HTMLElement) icon.style.backgroundImage = `url(${menuIcon})`;
+    });
+  });
+</script>
+
+<style is:global lang="scss">
+  header {
+    background: linear-gradient(89.91deg, #8080e5 -1.36%, #828ee5 11.92%, #849ce4 31.66%, #86aae4 50.1%, #88b8e4 71.71%, #8ac6e3 88.38%, #8cd4e3 103.19%);
+    position: fixed;
+    top: 0;
+    height: 95px;
+    width: 100%;
+    z-index: 10;
+
+    a {
+      color: white;
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  .header-desktop {
+    padding-top: 18px;
+
+    .logo {
+      display: block;
+      font-size: 16px;
+      font-weight: 500;
+      padding-top: 6px;
+
+      img {
+        padding-right: 10px;
+        margin-top: 6px;
+      }
+    }
+
+    .top-menu {
+      text-align: center;
+
+      ul {
+        display: flex;
+        list-style: none;
+        justify-content: space-evenly;
+        margin-bottom: 0;
+        padding: 5px 0;
+      }
+
+      li {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px;
+        font-weight: 500;
+        text-align: center;
+
+        &:last-child {
+          padding-left: 20px;
+        }
+      }
+
+      a {
+        padding: 12px 8px;
+      }
+
+      .download {
+        border: 1px solid white;
+        border-radius: 8px;
+        padding: 11px 18px;
+      }
+    }
+  }
+
+  .header-mobile {
+    display: none;
+  }
+
+  @media (max-width: 992px) {
+    .header-desktop .logo {
+      font-size: 14px;
+      padding-top: 3px;
+    }
+
+    .header-desktop .top-menu li {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    header {
+      height: auto;
+    }
+
+    .header-desktop {
+      display: none;
+    }
+
+    .header-mobile {
+      display: table;
+      padding: 0 15px;
+      width: 100%;
+
+      > a,
+      > div {
+        display: table-cell;
+        width: 50%;
+        vertical-align: top;
+      }
+
+      .logo {
+        padding: 10px 0 5px;
+
+        img {
+          height: 30px;
+        }
+      }
+
+      .navbar {
+        height: 46px;
+        padding: 0 16px;
+      }
+
+      button {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        position: absolute;
+        right: 0;
+
+        &:focus {
+          outline: none;
+        }
+      }
+
+      .navbar-toggler-icon {
+        background-image: url("../assets/img/header_menu_btn.svg");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: auto 15px;
+        display: inline-block;
+        height: 30px;
+        width: 30px;
+      }
+
+      ul {
+        font-size: 17px;
+        list-style: none;
+        padding: 0;
+        text-align: right;
+      }
+
+      li {
+        padding: 5px 0;
+      }
+    }
+  }
+</style>

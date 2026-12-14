@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import HomeBanner from "../components/HomeBanner.astro";
+import Screenshots from "../components/Screenshots.astro";
+import Benefits from "../components/Benefits.astro";
+import WhyRobo from "../components/WhyRobo.astro";
+import BenefitsInfo from "../components/BenefitsInfo.astro";
+
+const description = "The most effective mobile application for memory cleaning and more! Download now and get a free trial. All the necessary functions in one application.";
+---
+
+<Base title="RoboCleaner - mobile cleaner app" description={description}>
+  <HomeBanner />
+  <Screenshots />
+  <Benefits />
+  <WhyRobo />
+  <BenefitsInfo />
+</Base>

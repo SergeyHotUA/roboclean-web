@@ -1,0 +1,50 @@
+---
+import "../styles/blocks/benefits-info.sass";
+import { assetUrl } from "../lib/assetUrl";
+import phone from "../assets/img/benefits-info/phone.webp";
+import StoreLinks from "./StoreLinks.astro";
+
+const phoneUrl = assetUrl(phone);
+const rows = [
+  { title: "Fast Cleaning", free: false, pro: true },
+  { title: "Compress photos & videos", free: false, pro: true },
+  { title: "Checking memory status", free: true, pro: true },
+  { title: "Speed test", free: true, pro: true },
+  { title: "Battery life", free: true, pro: true },
+  { title: "Unlimited space saving", free: false, pro: true },
+  { title: "Cleaning duplicates", free: false, pro: true },
+  { title: "Unlimited delition of useless photos", free: false, pro: true },
+];
+---
+
+<div class="block-benefits_info bg_blue">
+  <div class="row">
+    <div class="col-xl-3">
+      <div class="block-benefits_info__img" style={`background-image: url('${phoneUrl}')`}></div>
+    </div>
+    <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12">
+      <div class="block-benefits_info__content" id="block_plans">
+        <div class="list">
+          <div class="item item-head">
+            <div>BENEFITS</div>
+            <div>FREE</div>
+            <div>PROFESSIONAL</div>
+          </div>
+          {rows.map((row) => (
+            <div class="item">
+              <div>{row.title}</div>
+              <div>{row.free && <span class="icon ic-done"></span>}</div>
+              <div>{row.pro && <span class="icon ic-done"></span>}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="block-download-buttons">
+  <div class="block-download-buttons-inner">
+    <StoreLinks />
+    <p>Start 3-day free trial</p>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+---
+import "../styles/blocks/benefits.sass";
+import { assetUrl } from "../lib/assetUrl";
+import phone from "../assets/img/benefits/iphone.webp";
+import icon01 from "../assets/img/benefits/icon_01.webp";
+import icon02 from "../assets/img/benefits/icon_02.webp";
+import icon03 from "../assets/img/benefits/icon_03.webp";
+import icon04 from "../assets/img/benefits/icon_04.webp";
+import icon05 from "../assets/img/benefits/icon_05.webp";
+
+const phoneUrl = assetUrl(phone);
+---
+
+<div class="block-benefits">
+  <div class="container">
+    <div class="block-benefits-inner">
+      <div class="benefits_list" style={`background-image: url('${phoneUrl}')`}>
+        <div class="item">
+          <div class="item-inner">
+            <img src={assetUrl(icon01)} alt="Save storage space" />
+            <div class="title">Save storage space</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-inner">
+            <img src={assetUrl(icon04)} alt="Clear contacts" />
+            <div class="title">Clear contacts</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-inner">
+            <img src={assetUrl(icon03)} alt="Compress photos & videos" />
+            <div class="title">Compress photos & videos</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-inner">
+            <img src={assetUrl(icon02)} alt="Delete useless photos" />
+            <div class="title">Delete useless photos</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-inner">
+            <img src={assetUrl(icon05)} alt="Remove large videos" />
+            <div class="title">Remove large videos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

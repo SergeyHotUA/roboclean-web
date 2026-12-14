@@ -1,0 +1,168 @@
+.block-why-robo .mobile-block
+  display: none
+
+.block-why-robo-inner
+  padding: 70px 0
+
+  th
+    strong
+      color: #0A0D23
+      font-size: 36px
+      font-weight: 700
+
+    .img
+      height: 50px
+      max-width: 100px
+
+      img
+        display: block
+        margin: auto
+
+    span
+      font-size: 16px
+      font-weight: 500
+      display: block
+      text-align: center
+      max-width: 100px
+
+  td
+    strong
+      font-size: 22px
+      font-weight: 600
+
+    &:nth-child(1)
+      padding-right: 90px
+      width: 60%
+
+    &:nth-child(2)
+      padding-right: 10px
+
+      span
+        margin-left: 15px
+
+    &:nth-child(3) span
+      margin-left: 15px
+
+    p
+      font-size: 18px
+      font-weight: 400
+      text-align: justify
+
+  .status-success, .status-warn, .status-error
+    font-size: 26px
+    font-weight: 700
+
+  .status-success
+    color: #75AC92
+
+  .status-warn
+    color: #EC9C00
+
+  .status-error
+    color: #F30F00
+
+  .mobile-block
+    .brief, .desc
+      text-align: left
+
+    .brief
+      font-size: 18px
+      font-weight: 600
+
+    .desc
+      font-size: 16px
+      font-weight: 400
+      min-height: 100px
+
+    .img img
+      display: block
+      margin: auto
+
+    span
+      display: block
+      text-align: center
+
+    .carousel__slide
+      flex-wrap: wrap
+
+    .slide-row
+      flex: 1 0 100%
+      justify-content: center
+
+    .carousel__pagination
+      padding-bottom: 16px
+      margin-top: 0
+
+    .carousel__prev, .carousel__next
+      display: none
+
+
+@media (max-width: 1199px)
+  .block-why-robo-inner
+    th strong
+      font-size: 34px
+      line-height: 44px
+
+    td
+      strong
+        font-size: 18px
+        line-height: 22px
+
+      p
+        font-size: 16px
+        line-height: 22px
+
+@media (max-width: 768px)
+  .block-why-robo-inner
+    th strong
+      font-size: 28px
+      line-height: 36px
+
+    td
+      &:nth-child(1)
+        padding-right: 15px
+
+      &:nth-child(2)
+        padding-right: 0
+
+@media (max-width: 576px)
+  .block-why-robo-inner
+    padding: 20px 20px 0
+
+    table
+      display: none
+
+    .mobile-block
+      display: block
+
+      .title
+        font-size: 22px
+        font-weight: 700
+        margin-bottom: 30px
+
+      .brief
+        font-size: 18px
+        font-weight: 600
+
+      .desc
+        font-size: 16px
+        font-weight: 400
+        min-height: 100px
+
+    .carousel-inner
+      padding-bottom: 50px
+
+    .carousel-item
+      .img img
+        display: block
+        margin: auto
+
+      span
+        display: block
+        text-align: center
+
+    .carousel-indicators li
+      background-color: #262626
+      border-radius: 50%
+      height: 6px
+      width: 6px
