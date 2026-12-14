@@ -3,9 +3,8 @@ backend:
   name: github
   repo: SergeyHotUA/roboclean-web
   branch: main
-  # Filled in when the GitHub OAuth worker is deployed.
-  # base_url: https://roboclean.app
-  # auth_endpoint: auth
+  base_url: https://auth.roboclean.app
+  auth_endpoint: auth
 publish_mode: editorial_workflow
 media_folder: public/images/blog
 public_folder: /images/blog
