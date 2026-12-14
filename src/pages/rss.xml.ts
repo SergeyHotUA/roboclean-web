@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "RoboCleaner Blog",
     description: "Guides and updates on freeing up space and keeping an iPhone running smoothly.",
-    site: context.site ?? "https://robocleaner.galaxys.info",
+    site: context.site ?? "https://roboclean.app",
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,

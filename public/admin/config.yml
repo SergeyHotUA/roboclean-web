@@ -4,12 +4,12 @@ backend:
   repo: SergeyHotUA/roboclean-web
   branch: main
   # Filled in when the GitHub OAuth worker is deployed.
-  # base_url: https://robocleaner.galaxys.info
+  # base_url: https://roboclean.app
   # auth_endpoint: auth
 publish_mode: editorial_workflow
 media_folder: public/images/blog
 public_folder: /images/blog
-site_url: https://robocleaner.galaxys.info
+site_url: https://roboclean.app
 collections:
   - name: blog
     label: Blog

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://robocleaner.galaxys.info/sitemap-index.xml
+Sitemap: https://roboclean.app/sitemap-index.xml

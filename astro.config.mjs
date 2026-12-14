@@ -23,7 +23,7 @@ function publicDirectoryIndex() {
 }
 
 export default defineConfig({
-  site: 'https://robocleaner.galaxys.info',
+  site: 'https://roboclean.app',
   output: 'static',
   trailingSlash: 'never',
   server: {
