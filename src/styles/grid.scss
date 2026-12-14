@@ -1,0 +1,162 @@
+// Stand-in for the Bootstrap 4 pieces this site still uses: the 12-column grid,
+// a few utilities, and the element defaults the existing styles were built on.
+
+@use "sass:math";
+@use "sass:map";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+p,
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+img {
+  vertical-align: middle;
+  border-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+.collapse:not(.show) {
+  display: none;
+}
+
+.container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+@mixin col-ready {
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@mixin col-span($columns) {
+  flex: 0 0 math.div($columns * 100%, 12);
+  max-width: math.div($columns * 100%, 12);
+}
+
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    @include col-ready;
+    @include col-span($i);
+  }
+}
+
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+$container-max: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+);
+
+@each $name, $min in $breakpoints {
+  @for $i from 1 through 12 {
+    .col-#{$name}-#{$i} {
+      @include col-ready;
+    }
+  }
+
+  @media (min-width: $min) {
+    .container {
+      max-width: map.get($container-max, $name);
+    }
+
+    @for $i from 1 through 12 {
+      .col-#{$name}-#{$i} {
+        @include col-span($i);
+      }
+    }
+  }
+}
+
+.d-none {
+  display: none !important;
+}
+
+@media (min-width: 992px) {
+  .d-lg-block {
+    display: block !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .d-xl-block {
+    display: block !important;
+  }
+}
