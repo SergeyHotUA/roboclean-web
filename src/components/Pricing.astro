@@ -1,0 +1,120 @@
+---
+import "../styles/blocks/pricing.sass";
+import StoreLinks from "./StoreLinks.astro";
+
+const plans = [
+  { name: "Free", price: "$0", period: "", featured: false },
+  { name: "Weekly", price: "$1.99", period: "/week", featured: false },
+  { name: "Monthly", price: "$7.99", period: "/month", featured: false },
+  { name: "Yearly", price: "$49.99", period: "/year", featured: true, badge: "Best value" },
+];
+
+const rows = [
+  {
+    label: "Free trial",
+    values: [
+      { text: "—", tone: "muted" },
+      { text: "—", tone: "muted" },
+      { text: "3 days", tone: "accent" },
+      { text: "3 days", tone: "accent" },
+    ],
+  },
+  {
+    label: "Photo and video cleanup",
+    values: [
+      { text: "Up to 5/day", tone: "limit" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+    ],
+  },
+  {
+    label: "Photo and video compression",
+    values: [
+      { text: "Up to 5/day", tone: "limit" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+    ],
+  },
+  {
+    label: "Contact deletion",
+    values: [
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+    ],
+  },
+  {
+    label: "Calendar event deletion",
+    values: [
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+      { text: "Unlimited", tone: "good" },
+    ],
+  },
+];
+---
+
+<section class="block-pricing bg_blue" id="block_pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="block-pricing-inner">
+      <div class="block-pricing__intro">
+        <h2 class="block-pricing__title" id="pricing-title">Pricing</h2>
+        <p class="block-pricing__subtitle">Choose the plan that fits how you clean</p>
+      </div>
+
+      <p class="block-pricing__hint" aria-hidden="true">Swipe to compare plans →</p>
+
+      <div class="block-pricing__table-wrap">
+        <table class="block-pricing__table">
+          <thead>
+            <tr>
+              <th scope="col" class="block-pricing__corner">
+                <span class="visually-hidden">Feature</span>
+              </th>
+              {plans.map((plan) => (
+                <th
+                  scope="col"
+                  class:list={["block-pricing__plan", { "is-featured": plan.featured }]}
+                >
+                  {plan.badge && <span class="block-pricing__badge">{plan.badge}</span>}
+                  <span class="block-pricing__plan-name">{plan.name}</span>
+                  <span class="block-pricing__plan-price">
+                    {plan.price}
+                    {plan.period && <span class="block-pricing__plan-period">{plan.period}</span>}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row" class="block-pricing__feature">{row.label}</th>
+                {row.values.map((value, index) => (
+                  <td
+                    class:list={[
+                      "block-pricing__value",
+                      `is-${value.tone}`,
+                      { "is-featured": plans[index]?.featured },
+                    ]}
+                  >
+                    {value.text}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block-pricing__cta">
+        <StoreLinks />
+        <p>Start 3-day free trial</p>
+      </div>
+    </div>
+  </div>
+</section>
