@@ -9,29 +9,80 @@
         j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
         f.parentNode.insertBefore(j, f);
       })(window, document, "script", "dataLayer", "GTM-5C5J6ZC");
-    </script><link rel="stylesheet" href="/_astro/Base.Csbktamw.css"></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C5J6ZC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><div class="container"><div class="header-desktop"><div class="row"><div class="col-lg-3 col-md-3"><a href="/" class="logo"><img src="/_astro/logo.CiipyTOx.svg" class="img-fluid" alt="RoboCleaner"><span>RoboCleaner</span></a></div><div class="col-lg-9 col-md-9"><div class="top-menu"><ul><li><a href="/blog" aria-current="page">Blog</a></li><li><a href="/contact">Contacts</a></li><li><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a></li></ul></div></div></div></div><div class="header-mobile"><a class="logo" href="/"><img src="/_astro/logo.CiipyTOx.svg" class="img-fluid" alt="RoboCleaner"><span>RoboCleaner</span></a><div class="mobile-top-menu"><nav class="navbar navbar-dark"><button id="menu-toggle" class="navbar-toggler" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button></nav><div id="mobile-menu" class="collapse"><ul><li><a href="/blog">Blog</a></li><li><a href="/contact">Contacts</a></li><li><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a></li></ul></div></div></div></div></header><script>(function(){const menuIcon = "/_astro/header_menu_btn.DOV_cj0H.svg";
+    </script><link rel="stylesheet" href="/_astro/Base.DcK9CIT_.css"></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C5J6ZC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header class="site-header"><div class="site-header__bar"><a href="/" class="site-header__brand"><span class="site-header__brand-mark"><img src="/_astro/logo.CiipyTOx.svg" alt="" width="28" height="23"></span><span>RoboCleaner</span></a><nav class="island" aria-label="Primary"><a href="/#reviews" class="island__link" data-nav-link="anchor">Reviews</a><a href="/#pricing" class="island__link" data-nav-link="anchor">Pricing</a><a href="/#faq" class="island__link" data-nav-link="anchor">FAQ</a><span class="island__sep" aria-hidden="true"></span><a href="/blog" class="island__link" aria-current="page">Blog</a><a href="/contact" class="island__link">Contact</a></nav><div class="site-header__end"><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="site-header__cta check_download_link">Download</a><button id="menu-toggle" class="site-header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button></div></div><div id="mobile-menu" class="site-header__drawer" hidden><nav aria-label="Mobile"><a href="/#reviews" data-nav-link="anchor">Reviews</a><a href="/#pricing" data-nav-link="anchor">Pricing</a><a href="/#faq" data-nav-link="anchor">FAQ</a><a href="/blog" aria-current="page">Blog</a><a href="/contact">Contact</a><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="site-header__cta check_download_link">Download</a></nav></div></header><script>(function(){const menuIcon = "/_astro/header_menu_btn.DOV_cj0H.svg";
 const menuIconActive = "/_astro/header_menu_btn_active.Bt68Wtvb.svg";
 
+  const header = document.querySelector(".site-header");
   const button = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");
   const icon = button?.querySelector(".navbar-toggler-icon");
 
+  function setMenuOpen(open) {
+    button?.setAttribute("aria-expanded", String(open));
+    if (menu) {
+      menu.hidden = !open;
+      menu.classList.toggle("is-open", open);
+    }
+    header?.classList.toggle("is-menu-open", open);
+    if (icon instanceof HTMLElement) {
+      icon.style.backgroundImage = `url(${open ? menuIconActive : menuIcon})`;
+    }
+    document.body.classList.toggle("nav-open", open);
+  }
+
   button?.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!open));
-    menu?.classList.toggle("show", !open);
-    if (icon instanceof HTMLElement) {
-      icon.style.backgroundImage = `url(${open ? menuIcon : menuIconActive})`;
-    }
+    setMenuOpen(!open);
   });
 
   menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      button?.setAttribute("aria-expanded", "false");
-      menu.classList.remove("show");
-      if (icon instanceof HTMLElement) icon.style.backgroundImage = `url(${menuIcon})`;
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  const headerOffset = () => {
+    const h = header instanceof HTMLElement ? header.offsetHeight : 88;
+    return h + 16;
+  };
+
+  function scrollToHash(hash, behavior = "smooth") {
+    if (!hash || hash === "#") return false;
+    const target = document.querySelector(hash);
+    if (!(target instanceof HTMLElement)) return false;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+    window.scrollTo({ top, behavior });
+    return true;
+  }
+
+  document.querySelectorAll('[data-nav-link="anchor"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+      const hash = href.slice(hashIndex);
+      const path = href.slice(0, hashIndex) || "/";
+      const onHome = window.location.pathname === "/" || window.location.pathname === "";
+      if ((path === "/" || path === "") && onHome) {
+        event.preventDefault();
+        history.pushState(null, "", hash);
+        scrollToHash(hash, "smooth");
+      }
     });
   });
+
+  if (window.location.hash) {
+    requestAnimationFrame(() => scrollToHash(window.location.hash, "auto"));
+  }
+
+  let scrolled = false;
+  const onScroll = () => {
+    const next = window.scrollY > 18;
+    if (next === scrolled) return;
+    scrolled = next;
+    header?.classList.toggle("is-scrolled", next);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 })();</script><main class="main"><section class="page"><div class="container"><h1>Blog</h1><ul class="blog-list"><li><a href="/blog/2026-12-14-winsen-showcases-ai-nose-and-multi-dimensional-sensing-at-world-robot-conference-2026">Winsen Showcases AI-NOSE and Multi-Dimensional Sensing at World Robot Conference 2026</a><time datetime="2026-12-14T11:16:00.000Z">December 14, 2026</time><p>The World Robot Conference 2026 officially opened in Beijing on August 19, bringing together more than 300 robotics-related companies, over 2,000 exhibits and more than 150 debut products.
 
 From humanoid robots and industrial automation to autonomous inspection platforms and embodied intelligence, this year&#39;s event highlights an important shift in the robotics industry: robots are moving beyond laboratories and demonstrations and entering increasingly complex real-world environments.

@@ -9,29 +9,80 @@
         j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
         f.parentNode.insertBefore(j, f);
       })(window, document, "script", "dataLayer", "GTM-5C5J6ZC");
-    </script><link rel="stylesheet" href="/_astro/Base.Csbktamw.css"></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C5J6ZC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><div class="container"><div class="header-desktop"><div class="row"><div class="col-lg-3 col-md-3"><a href="/" class="logo"><img src="/_astro/logo.CiipyTOx.svg" class="img-fluid" alt="RoboCleaner"><span>RoboCleaner</span></a></div><div class="col-lg-9 col-md-9"><div class="top-menu"><ul><li><a href="/blog">Blog</a></li><li><a href="/contact">Contacts</a></li><li><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a></li></ul></div></div></div></div><div class="header-mobile"><a class="logo" href="/"><img src="/_astro/logo.CiipyTOx.svg" class="img-fluid" alt="RoboCleaner"><span>RoboCleaner</span></a><div class="mobile-top-menu"><nav class="navbar navbar-dark"><button id="menu-toggle" class="navbar-toggler" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button></nav><div id="mobile-menu" class="collapse"><ul><li><a href="/blog">Blog</a></li><li><a href="/contact">Contacts</a></li><li><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a></li></ul></div></div></div></div></header><script>(function(){const menuIcon = "/_astro/header_menu_btn.DOV_cj0H.svg";
+    </script><link rel="stylesheet" href="/_astro/Base.DcK9CIT_.css"></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C5J6ZC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header class="site-header"><div class="site-header__bar"><a href="/" class="site-header__brand"><span class="site-header__brand-mark"><img src="/_astro/logo.CiipyTOx.svg" alt="" width="28" height="23"></span><span>RoboCleaner</span></a><nav class="island" aria-label="Primary"><a href="/#reviews" class="island__link" data-nav-link="anchor">Reviews</a><a href="/#pricing" class="island__link" data-nav-link="anchor">Pricing</a><a href="/#faq" class="island__link" data-nav-link="anchor">FAQ</a><span class="island__sep" aria-hidden="true"></span><a href="/blog" class="island__link">Blog</a><a href="/contact" class="island__link">Contact</a></nav><div class="site-header__end"><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="site-header__cta check_download_link">Download</a><button id="menu-toggle" class="site-header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button></div></div><div id="mobile-menu" class="site-header__drawer" hidden><nav aria-label="Mobile"><a href="/#reviews" data-nav-link="anchor">Reviews</a><a href="/#pricing" data-nav-link="anchor">Pricing</a><a href="/#faq" data-nav-link="anchor">FAQ</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="site-header__cta check_download_link">Download</a></nav></div></header><script>(function(){const menuIcon = "/_astro/header_menu_btn.DOV_cj0H.svg";
 const menuIconActive = "/_astro/header_menu_btn_active.Bt68Wtvb.svg";
 
+  const header = document.querySelector(".site-header");
   const button = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");
   const icon = button?.querySelector(".navbar-toggler-icon");
 
+  function setMenuOpen(open) {
+    button?.setAttribute("aria-expanded", String(open));
+    if (menu) {
+      menu.hidden = !open;
+      menu.classList.toggle("is-open", open);
+    }
+    header?.classList.toggle("is-menu-open", open);
+    if (icon instanceof HTMLElement) {
+      icon.style.backgroundImage = `url(${open ? menuIconActive : menuIcon})`;
+    }
+    document.body.classList.toggle("nav-open", open);
+  }
+
   button?.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!open));
-    menu?.classList.toggle("show", !open);
-    if (icon instanceof HTMLElement) {
-      icon.style.backgroundImage = `url(${open ? menuIcon : menuIconActive})`;
-    }
+    setMenuOpen(!open);
   });
 
   menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      button?.setAttribute("aria-expanded", "false");
-      menu.classList.remove("show");
-      if (icon instanceof HTMLElement) icon.style.backgroundImage = `url(${menuIcon})`;
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  const headerOffset = () => {
+    const h = header instanceof HTMLElement ? header.offsetHeight : 88;
+    return h + 16;
+  };
+
+  function scrollToHash(hash, behavior = "smooth") {
+    if (!hash || hash === "#") return false;
+    const target = document.querySelector(hash);
+    if (!(target instanceof HTMLElement)) return false;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+    window.scrollTo({ top, behavior });
+    return true;
+  }
+
+  document.querySelectorAll('[data-nav-link="anchor"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+      const hash = href.slice(hashIndex);
+      const path = href.slice(0, hashIndex) || "/";
+      const onHome = window.location.pathname === "/" || window.location.pathname === "";
+      if ((path === "/" || path === "") && onHome) {
+        event.preventDefault();
+        history.pushState(null, "", hash);
+        scrollToHash(hash, "smooth");
+      }
     });
   });
+
+  if (window.location.hash) {
+    requestAnimationFrame(() => scrollToHash(window.location.hash, "auto"));
+  }
+
+  let scrolled = false;
+  const onScroll = () => {
+    const next = window.scrollY > 18;
+    if (next === scrolled) return;
+    scrolled = next;
+    header?.classList.toggle("is-scrolled", next);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 })();</script><main class="main"><section class="page"><div class="container"><h1>Page not found</h1><p><a href="/">Back to the homepage</a></p></div></section></main><footer><div class="container"><div class="footer-inner"><div><div class="title">Our Products</div><a class="brief" href="https://apps.apple.com/us/app/adblocker-protection/id1587657245"><img src="/_astro/footer_brief.DqgYvKZ7.webp" alt="AdBlocker"><span>AdBlocker</span></a></div><div class="row"><div class="col-xl-8 col-lg-8 col-md-8 col-sm-8 col-12"><div class="desc">The best iOS ad blocker for Safari browser. AdBlocker is able to eliminate all kinds of ads in Safari, protect your privacy, and reduce page loading times.</div></div><div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12"><div class="link_app isFooter"><a href="https://apps.apple.com/us/app/adblocker-protection/id1587657245" class="link_app_store" style="background-image: url(/_astro/apple.BehaJoBg.svg)"><span class="row_1">Download on the</span><span class="row_2">App store</span></a><a href="#scan-qr" class="link_app_store_qr" data-qr-open><img src="/_astro/qr-icon.DqfZC0SD.svg" alt=""> Scan QR code</a><dialog class="qr-dialog"><form method="dialog"><button type="submit" aria-label="Close">Close</button></form><p>Scan to download</p><img src="/_astro/app_store_qr_code_addblocker.BlXxk4IQ.svg" alt="AdBlocker"></dialog></div><script type="module">document.querySelectorAll(`[data-store-link]`).forEach(e=>{e.addEventListener(`click`,t=>{e.getAttribute(`href`)===`http://gopeerclick.galaxys.info/offer`&&(t.preventDefault(),window.location.href=`https://apps.apple.com/us/app/robocleaner/id1603385704`)})}),document.querySelectorAll(`[data-qr-open]`).forEach(e=>{e.addEventListener(`click`,t=>{t.preventDefault();let n=e.parentElement?.querySelector(`dialog`);n instanceof HTMLDialogElement&&n.showModal()})});</script></div></div><div class="footer-bottom"><div class="row"><div class="col-xl-7 col-lg-7 col-md-7 col-sm-7 col-12"><div class="icons"><ul><li><img src="/_astro/footer-ico-1.Df0NToSC.webp" alt=""><span>Block websites with suspicious materials</span></li><li><img src="/_astro/footer-ico-2.Dpkx4gGo.webp" alt=""><span>No more distracting ads</span></li><li><img src="/_astro/footer-ico-4.DTXNjAcv.webp" alt=""><span>Save battery life with blocker</span></li><li><img src="/_astro/footer-ico-3.ByXru1CI.webp" alt=""><span>Block websites with malware</span></li></ul></div></div><div class="col-xl-5 col-lg-5 col-md-5 col-sm-5 col-12"><div class="sub_menu"><ul><li><a href="/terms-of-use">Terms of use</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/contact">Contact</a></li></ul></div></div></div></div></div></div></footer><dialog id="cookie-agreement" class="cookie-agreement"><p class="cookie-title">Privacy</p><p class="cookie-desc">We use cookies to deliver you the best browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept all cookies", you consent to our use of cookies.</p><button type="button" class="accept">Accept all cookies</button></dialog><script type="module">var e=document.getElementById(`cookie-agreement`),t=document.cookie.split(`; `).includes(`coolie_is_accept=1`);e instanceof HTMLDialogElement&&!t&&e.showModal(),e?.querySelector(`.accept`)?.addEventListener(`click`,()=>{document.cookie=`coolie_is_accept=1; max-age=31536000; path=/; SameSite=Lax`,e instanceof HTMLDialogElement&&e.close()});</script><script>
       setTimeout(function () {
         var externalScript = document.createElement("script");
