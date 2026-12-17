@@ -5,6 +5,20 @@ import menuIconActive from "../assets/img/header_menu_btn_active.svg";
 
 const pathname = Astro.url.pathname;
 const logoSrc = typeof logo === "string" ? logo : logo.src;
+const isHome = pathname === "/" || pathname === "";
+
+const downloadHref = "https://apps.apple.com/us/app/robocleaner/id1603385704";
+
+const sections = [
+  { label: "Reviews", href: isHome ? "#reviews" : "/#reviews" },
+  { label: "Pricing", href: isHome ? "#pricing" : "/#pricing" },
+  { label: "FAQ", href: isHome ? "#faq" : "/#faq" },
+];
+
+const pages = [
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
 
 function current(href: string) {
   const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -12,233 +26,485 @@ function current(href: string) {
 }
 ---
 
-<header>
-  <div class="container">
-    <div class="header-desktop">
-      <div class="row">
-        <div class="col-lg-3 col-md-3">
-          <a href="/" class="logo">
-            <img src={logoSrc} class="img-fluid" alt="RoboCleaner" />
-            <span>RoboCleaner</span>
+<header class:list={["site-header", { "is-home": isHome }]}>
+  <div class="site-header__bar">
+    <a href="/" class="site-header__brand">
+      <span class="site-header__brand-mark">
+        <img src={logoSrc} alt="" width="28" height="23" />
+      </span>
+      <span>RoboCleaner</span>
+    </a>
+
+    <nav class="island" aria-label="Primary">
+      {
+        sections.map((item) => (
+          <a href={item.href} class="island__link" data-nav-link="anchor">
+            {item.label}
           </a>
-        </div>
-        <div class="col-lg-9 col-md-9">
-          <div class="top-menu">
-            <ul>
-              <li><a href="/blog" aria-current={current("/blog")}>Blog</a></li>
-              <li><a href="/contact" aria-current={current("/contact")}>Contacts</a></li>
-              <li>
-                <a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+        ))
+      }
+      <span class="island__sep" aria-hidden="true"></span>
+      {
+        pages.map((item) => (
+          <a href={item.href} class="island__link" aria-current={current(item.href)}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="site-header__end">
+      <a href={downloadHref} class="site-header__cta check_download_link">Download</a>
+      <button
+        id="menu-toggle"
+        class="site-header__menu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
     </div>
-    <div class="header-mobile">
-      <a class="logo" href="/">
-        <img src={logoSrc} class="img-fluid" alt="RoboCleaner" />
-        <span>RoboCleaner</span>
-      </a>
-      <div class="mobile-top-menu">
-        <nav class="navbar navbar-dark">
-          <button
-            id="menu-toggle"
-            class="navbar-toggler"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Toggle navigation"
+  </div>
+
+  <div id="mobile-menu" class="site-header__drawer" hidden>
+    <nav aria-label="Mobile">
+      {
+        [...sections, ...pages].map((item) => (
+          <a
+            href={item.href}
+            aria-current={pages.some((p) => p.href === item.href) ? current(item.href) : undefined}
+            data-nav-link={sections.some((s) => s.href === item.href) ? "anchor" : undefined}
           >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-        </nav>
-        <div id="mobile-menu" class="collapse">
-          <ul>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/contact">Contacts</a></li>
-            <li>
-              <a href="https://apps.apple.com/us/app/robocleaner/id1603385704" class="download check_download_link">Download</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
+            {item.label}
+          </a>
+        ))
+      }
+      <a href={downloadHref} class="site-header__cta check_download_link">Download</a>
+    </nav>
   </div>
 </header>
 
-<script define:vars={{ menuIcon: typeof menuIcon === "string" ? menuIcon : menuIcon.src, menuIconActive: typeof menuIconActive === "string" ? menuIconActive : menuIconActive.src }}>
+<script
+  define:vars={{
+    menuIcon: typeof menuIcon === "string" ? menuIcon : menuIcon.src,
+    menuIconActive: typeof menuIconActive === "string" ? menuIconActive : menuIconActive.src,
+  }}
+>
+  const header = document.querySelector(".site-header");
   const button = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");
   const icon = button?.querySelector(".navbar-toggler-icon");
 
+  function setMenuOpen(open) {
+    button?.setAttribute("aria-expanded", String(open));
+    if (menu) {
+      menu.hidden = !open;
+      menu.classList.toggle("is-open", open);
+    }
+    header?.classList.toggle("is-menu-open", open);
+    if (icon instanceof HTMLElement) {
+      icon.style.backgroundImage = `url(${open ? menuIconActive : menuIcon})`;
+    }
+    document.body.classList.toggle("nav-open", open);
+  }
+
   button?.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!open));
-    menu?.classList.toggle("show", !open);
-    if (icon instanceof HTMLElement) {
-      icon.style.backgroundImage = `url(${open ? menuIcon : menuIconActive})`;
-    }
+    setMenuOpen(!open);
   });
 
   menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      button?.setAttribute("aria-expanded", "false");
-      menu.classList.remove("show");
-      if (icon instanceof HTMLElement) icon.style.backgroundImage = `url(${menuIcon})`;
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  const headerOffset = () => {
+    const h = header instanceof HTMLElement ? header.offsetHeight : 88;
+    return h + 16;
+  };
+
+  function scrollToHash(hash, behavior = "smooth") {
+    if (!hash || hash === "#") return false;
+    const target = document.querySelector(hash);
+    if (!(target instanceof HTMLElement)) return false;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+    window.scrollTo({ top, behavior });
+    return true;
+  }
+
+  document.querySelectorAll('[data-nav-link="anchor"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+      const hash = href.slice(hashIndex);
+      const path = href.slice(0, hashIndex) || "/";
+      const onHome = window.location.pathname === "/" || window.location.pathname === "";
+      if ((path === "/" || path === "") && onHome) {
+        event.preventDefault();
+        history.pushState(null, "", hash);
+        scrollToHash(hash, "smooth");
+      }
     });
   });
+
+  if (window.location.hash) {
+    requestAnimationFrame(() => scrollToHash(window.location.hash, "auto"));
+  }
+
+  let scrolled = false;
+  const onScroll = () => {
+    const next = window.scrollY > 18;
+    if (next === scrolled) return;
+    scrolled = next;
+    header?.classList.toggle("is-scrolled", next);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 </script>
 
 <style is:global lang="scss">
-  header {
-    background: linear-gradient(89.91deg, #8080e5 -1.36%, #828ee5 11.92%, #849ce4 31.66%, #86aae4 50.1%, #88b8e4 71.71%, #8ac6e3 88.38%, #8cd4e3 103.19%);
-    position: fixed;
-    top: 0;
-    height: 95px;
-    width: 100%;
-    z-index: 10;
+  .site-header {
+    --ink: #15192c;
+    --muted: #5d657c;
+    --glass: rgba(255, 255, 255, 0.88);
+    --glass-line: rgba(255, 255, 255, 0.7);
+    --accent: #3f74ff;
+    --accent-deep: #2d5fe6;
+    --control-h: 48px;
 
-    a {
-      color: white;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    padding: 18px 28px 0;
+    pointer-events: none;
+    transition: padding 0.3s ease;
+  }
+
+  .site-header__bar {
+    pointer-events: auto;
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--control-h);
+  }
+
+  .site-header__brand {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--control-h);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    span:not(.site-header__brand-mark) {
+      line-height: 1;
+    }
+
+    &:hover {
+      opacity: 0.82;
+      transform: translateY(-1px);
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+
+  .site-header__brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 8px 20px rgba(24, 40, 90, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    img {
+      width: 26px;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .site-header.is-home:not(.is-scrolled) .site-header__brand {
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(28, 42, 100, 0.28);
+  }
+
+  .site-header.is-home.is-scrolled .site-header__brand,
+  .site-header.is-home.is-menu-open .site-header__brand {
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  .island {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: var(--control-h);
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow:
+      0 16px 40px rgba(24, 40, 90, 0.14),
+      0 2px 6px rgba(24, 40, 90, 0.05);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    animation: island-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .island__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--control-h) - 8px);
+    padding: 0 20px;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.18s ease, background 0.18s ease;
+
+    &:hover {
+      color: var(--ink);
+      background: rgba(63, 116, 255, 0.09);
+      text-decoration: none;
+    }
+
+    &[aria-current="page"] {
+      color: var(--accent-deep);
+      background: rgba(63, 116, 255, 0.12);
+    }
+  }
+
+  .island__sep {
+    width: 1px;
+    height: 14px;
+    margin: 0 12px;
+    background: rgba(21, 25, 44, 0.14);
+    flex: 0 0 auto;
+  }
+
+  .site-header__end {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--control-h);
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #3f74ff;
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(63, 116, 255, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      background: var(--accent-deep);
+      transform: translateY(-1px);
+      text-decoration: none;
+      box-shadow: 0 16px 32px rgba(63, 116, 255, 0.36);
+    }
+  }
+
+  .site-header__menu {
+    display: none;
+    width: var(--control-h);
+    height: var(--control-h);
+    border: 0;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow: 0 10px 24px rgba(24, 40, 90, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    cursor: pointer;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+
+    &:focus-visible {
+      outline: 2px solid rgba(63, 116, 255, 0.4);
+      outline-offset: 3px;
+    }
+  }
+
+  .site-header .navbar-toggler-icon {
+    background-image: url("../assets/img/header_menu_btn.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px auto;
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  .site-header__drawer[hidden] {
+    display: none !important;
+  }
+
+  .site-header__drawer {
+    pointer-events: auto;
+    width: min(360px, calc(100% - 24px));
+    margin: 12px 12px 0 auto;
+    padding: 12px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 18px 40px rgba(24, 40, 90, 0.14);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: grid;
+    gap: 4px;
+    animation: drawer-in 0.28s ease both;
+
+    a:not(.site-header__cta) {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 14px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
 
       &:hover {
-        color: white;
+        background: rgba(63, 116, 255, 0.08);
+        color: var(--accent-deep);
       }
+
+      &[aria-current="page"] {
+        background: rgba(63, 116, 255, 0.12);
+        color: var(--accent-deep);
+      }
+    }
+
+    .site-header__cta {
+      margin-top: 6px;
+      width: 100%;
     }
   }
 
-  .header-desktop {
-    padding-top: 18px;
+  .site-header.is-scrolled {
+    padding-top: 12px;
+  }
 
-    .logo {
-      display: block;
-      font-size: 16px;
-      font-weight: 500;
-      padding-top: 6px;
-
-      img {
-        padding-right: 10px;
-        margin-top: 6px;
-      }
+  @keyframes island-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% - 12px)) scale(0.96);
     }
-
-    .top-menu {
-      text-align: center;
-
-      ul {
-        display: flex;
-        list-style: none;
-        justify-content: space-evenly;
-        margin-bottom: 0;
-        padding: 5px 0;
-      }
-
-      li {
-        display: flex;
-        flex-direction: column;
-        font-size: 15px;
-        font-weight: 500;
-        text-align: center;
-
-        &:last-child {
-          padding-left: 20px;
-        }
-      }
-
-      a {
-        padding: 12px 8px;
-      }
-
-      .download {
-        border: 1px solid white;
-        border-radius: 8px;
-        padding: 11px 18px;
-      }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
     }
   }
 
-  .header-mobile {
-    display: none;
-  }
-
-  @media (max-width: 992px) {
-    .header-desktop .logo {
-      font-size: 14px;
-      padding-top: 3px;
+  @keyframes drawer-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
     }
-
-    .header-desktop .top-menu li {
-      font-size: 14px;
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
-  @media (max-width: 768px) {
-    header {
-      height: auto;
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  @media (max-width: 1120px) {
+    .island__link {
+      padding: 0 16px;
     }
 
-    .header-desktop {
+    .island__sep {
+      margin: 0 8px;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .island {
       display: none;
     }
 
-    .header-mobile {
-      display: table;
-      padding: 0 15px;
-      width: 100%;
+    .site-header__cta {
+      display: none;
+    }
 
-      > a,
-      > div {
-        display: table-cell;
-        width: 50%;
-        vertical-align: top;
+    .site-header__menu {
+      display: inline-flex;
+    }
+
+    .site-header.is-home:not(.is-scrolled) .site-header__brand {
+      color: var(--ink);
+      text-shadow: none;
+      background: var(--glass);
+      border: 1px solid var(--glass-line);
+      border-radius: 999px;
+      padding: 4px 14px 4px 4px;
+      box-shadow: 0 10px 24px rgba(24, 40, 90, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-header {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .site-header__brand {
+      font-size: 15px;
+    }
+
+    .site-header__brand-mark {
+      width: 36px;
+      height: 36px;
+
+      img {
+        width: 22px;
       }
+    }
 
-      .logo {
-        padding: 10px 0 5px;
-
-        img {
-          height: 30px;
-        }
-      }
-
-      .navbar {
-        height: 46px;
-        padding: 0 16px;
-      }
-
-      button {
-        border: 0;
-        background: transparent;
-        padding: 0;
-        position: absolute;
-        right: 0;
-
-        &:focus {
-          outline: none;
-        }
-      }
-
-      .navbar-toggler-icon {
-        background-image: url("../assets/img/header_menu_btn.svg");
-        background-repeat: no-repeat;
-        background-position: center center;
-        background-size: auto 15px;
-        display: inline-block;
-        height: 30px;
-        width: 30px;
-      }
-
-      ul {
-        font-size: 17px;
-        list-style: none;
-        padding: 0;
-        text-align: right;
-      }
-
-      li {
-        padding: 5px 0;
-      }
+    .site-header__drawer {
+      width: calc(100% - 24px);
+      margin-left: 12px;
+      margin-right: 12px;
     }
   }
 </style>
