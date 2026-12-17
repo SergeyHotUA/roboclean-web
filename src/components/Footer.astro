@@ -102,25 +102,35 @@ const briefSrc = typeof brief === "string" ? brief : brief.src;
       text-align: left;
 
       a {
+        box-sizing: border-box;
         height: 27px;
         width: 94px;
+        min-width: 0;
+        max-width: 94px;
 
         &:first-child {
           margin-right: 15px;
         }
       }
-    }
 
-    .link_app .link_app_store_qr {
-      font-size: 10px;
-      font-weight: 500;
-      margin-right: 0;
-      padding: 0 4px;
-      gap: 3px;
+      .link_app_store_qr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 10px;
+        font-weight: 500;
+        margin-right: 0;
+        padding: 0 4px;
+        line-height: 1;
+        white-space: nowrap;
 
-      img {
-        height: 14px;
-        width: auto;
+        img {
+          height: 12px;
+          width: auto;
+          flex: 0 0 auto;
+          display: block;
+        }
       }
     }
 
@@ -196,6 +206,29 @@ const briefSrc = typeof brief === "string" ? brief : brief.src;
 
     footer .desc {
       margin-bottom: 24px;
+    }
+
+    footer .link_app {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 94px;
+      margin-left: 0;
+      margin-right: auto;
+
+      a {
+        width: 94px;
+        max-width: 94px;
+        margin: 0 0 8px;
+
+        &:first-child {
+          margin-right: 0;
+        }
+
+        &:last-of-type {
+          margin-bottom: 0;
+        }
+      }
     }
   }
 </style>

@@ -190,7 +190,7 @@ function srcOf(asset: string | { src: string }) {
   }
 
   @media (max-width: 1200px) {
-    .link_app a {
+    .link_app:not(.isFooter) a {
       height: 45px;
       width: 140px;
 
@@ -199,7 +199,7 @@ function srcOf(asset: string | { src: string }) {
       }
     }
 
-    .link_app .link_app_store {
+    .link_app:not(.isFooter) .link_app_store {
       background-position: 10px center;
       padding-left: 30px;
 
@@ -212,9 +212,8 @@ function srcOf(asset: string | { src: string }) {
       }
     }
 
-    .link_app .link_app_store_qr {
+    .link_app:not(.isFooter) .link_app_store_qr {
       font-size: 14px;
-      max-width: 187px;
       padding: 0 10px;
       gap: 6px;
 
@@ -225,11 +224,9 @@ function srcOf(asset: string | { src: string }) {
   }
 
   @media (max-width: 992px) {
-    .link_app .link_app_store_qr {
+    .link_app:not(.isFooter) .link_app_store_qr {
       font-size: 16px;
-      max-width: 140px;
       padding: 0 8px;
-      width: 138px;
       gap: 6px;
 
       img {
@@ -240,11 +237,11 @@ function srcOf(asset: string | { src: string }) {
   }
 
   @media (max-width: 768px) {
-    .link_app a {
+    .link_app:not(.isFooter) a {
       width: 130px;
     }
 
-    .link_app .link_app_store {
+    .link_app:not(.isFooter) .link_app_store {
       background-position: 6px center;
       padding-left: 25px;
       padding-top: 4px;
@@ -258,7 +255,7 @@ function srcOf(asset: string | { src: string }) {
       }
     }
 
-    .link_app .link_app_store_qr {
+    .link_app:not(.isFooter) .link_app_store_qr {
       font-size: 14px;
       padding: 0 8px;
       gap: 6px;
@@ -266,12 +263,12 @@ function srcOf(asset: string | { src: string }) {
   }
 
   @media (max-width: 575px) {
-    .link_app a {
+    .link_app:not(.isFooter) a {
       height: 39px;
       margin: 0 4px;
     }
 
-    .link_app .link_app_store {
+    .link_app:not(.isFooter) .link_app_store {
       background-position: 10px center;
       padding-left: 20px;
       padding-top: 3px;
@@ -285,7 +282,7 @@ function srcOf(asset: string | { src: string }) {
       }
     }
 
-    .link_app .link_app_store_qr {
+    .link_app:not(.isFooter) .link_app_store_qr {
       font-size: 13px;
       padding: 0 8px;
       gap: 5px;
