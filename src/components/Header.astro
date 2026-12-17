@@ -30,7 +30,7 @@ function current(href: string) {
   <div class="site-header__bar">
     <a href="/" class="site-header__brand">
       <span class="site-header__brand-mark">
-        <img src={logoSrc} alt="" width="28" height="23" />
+        <img src={logoSrc} alt="" width="38" height="32" />
       </span>
       <span>RoboCleaner</span>
     </a>
@@ -223,16 +223,11 @@ function current(href: string) {
   .site-header__brand-mark {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow:
-      0 8px 20px rgba(24, 40, 90, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    flex: 0 0 auto;
+    filter: drop-shadow(0 6px 14px rgba(24, 40, 90, 0.28));
 
     img {
-      width: 26px;
+      width: 38px;
       height: auto;
       display: block;
     }
@@ -475,7 +470,7 @@ function current(href: string) {
       background: var(--glass);
       border: 1px solid var(--glass-line);
       border-radius: 999px;
-      padding: 4px 14px 4px 4px;
+      padding: 4px 14px 4px 8px;
       box-shadow: 0 10px 24px rgba(24, 40, 90, 0.12);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -492,13 +487,8 @@ function current(href: string) {
       font-size: 15px;
     }
 
-    .site-header__brand-mark {
-      width: 36px;
-      height: 36px;
-
-      img {
-        width: 22px;
-      }
+    .site-header__brand-mark img {
+      width: 34px;
     }
 
     .site-header__drawer {
