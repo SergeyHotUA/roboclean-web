@@ -4,7 +4,7 @@
   background-size: 650px
   display: flex
   height: 650px
-  margin: 160px 0 -250px
+  margin: 160px 0 -80px
   position: relative
   width: 600px
 
@@ -59,63 +59,6 @@
   background-size: auto, 70%
   z-index: 99
 
-  &.active
-    background-image: url('../../assets/img/bg/block2_bg1_2.webp'), url('../../assets/img/bg/block2_bg2.webp')
-    background-position: right 60%, left 60%
-    background-size: auto, 78%
-    transition: background 0.4s step-start
-
-  .features-web
-    display: none
-
-  .features-mob
-    padding: 0 50px
-
-  .features
-    background: linear-gradient(180deg, #F0F0F0 45.29%, rgba(255, 255, 255, 0) 96.94%)
-    overflow: hidden
-    padding-top: 190px
-    padding-bottom: 100px
-
-    ul
-      float: left
-      list-style: none
-      display: -webkit-flex
-      justify-content: space-evenly
-      margin: 0
-      padding: 0
-      width: 100%
-
-      &:first-child
-        margin-right: -30px
-
-    li
-      background: url("../../assets/img/bg/feature-ic.webp") no-repeat top center
-      font-size: 18px
-      font-weight: 600
-      display: flex
-      display: -webkit-flex
-      height: 24px
-      flex-direction: column
-      -webkit-flex-direction: column
-      padding: 30px 0
-      text-align: center
-      margin-bottom: 20px
-      width: 33.3%
-      background-size: 30px
-      -webkit-transition: background 0.5s ease, font-size 0.5s ease
-      -moz-transition: background 0.5s ease, font-size 0.5s ease
-      -o-transition: background 0.5s ease, font-size 0.5s ease
-      transition: background 0.5s ease, font-size 0.5s ease
-
-    &.active li
-      background-size: 22px
-      font-size: 13px
-      -webkit-transition: background 0.5s ease, font-size 0.5s ease
-      -moz-transition: background 0.5s ease, font-size 0.5s ease
-      -o-transition: background 0.5s ease, font-size 0.5s ease
-      transition: background 0.5s ease, font-size 0.5s ease
-
 .block-about-inner
   padding: 55px 50px 50px 150px
 
@@ -146,23 +89,6 @@
     background-size: 100%
     background-position: 50px center
 
-@media (max-width: 1300px)
-  .block-about
-    .features-mob
-      display: block
-
-    .features-web
-      display: none
-  .features
-    ul
-      float: left
-      margin: 0 0 20px
-
-    li
-      font-size: 16px
-      text-align: center
-      width: 33.33%
-
 @media (max-width: 1200px)
   .bg_iphone
     background-position: left 35%
@@ -184,9 +110,6 @@
       h4
         font-size: 30px
         margin-bottom: 50px
-
-  .block-about .features-mob
-    padding: 0
 
   .block-about-inner
     padding: 100px 0 110px
@@ -254,9 +177,6 @@
     background-position: right 65%, left 70%
     background-size: 30%, 74%
 
-    .features
-      padding-bottom: 80px
-
   .block-about-inner
     padding: 60px 0 110px
 
@@ -304,14 +224,6 @@
     background-image: url('../../assets/img/bg/block2_bg1_1.webp'), url('../../assets/img/bg/block2_bg3.webp')
     background-position: 57% 85%, right 90%
     background-size: 30%, 60%
-
-    &.active
-      background-image: url('../../assets/img/bg/block2_bg1_2.webp'), url('../../assets/img/bg/block2_bg3.webp')
-      background-position: 50% 75%, right 85%
-      background-size: 50%, 60%
-
-    .features
-      display: none
 
   .block-about-inner
     padding: 120px 0 200px

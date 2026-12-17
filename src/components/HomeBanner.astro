@@ -3,6 +3,7 @@ import "../styles/blocks/home-banner.sass";
 import iphone from "../assets/img/home/iphone.webp";
 import { assetUrl } from "../lib/assetUrl";
 import StoreLinks from "./StoreLinks.astro";
+import Reviews from "./Reviews.astro";
 
 const iphoneUrl = assetUrl(iphone);
 ---
@@ -26,31 +27,8 @@ const iphoneUrl = assetUrl(iphone);
     </div>
   </div>
 </div>
+<Reviews />
 <div class="block-about">
-  <div class="features" data-feature-toggle>
-    <div class="container">
-      <div class="features-web">
-        <ul>
-          <li>Reclaim valuable storage space</li>
-          <li>Compress without quality loss</li>
-          <li>Keep only your best memories</li>
-          <li>Boost iPhone performance</li>
-          <li>Remove duplicate photos & videos</li>
-        </ul>
-      </div>
-      <div class="features-mob">
-        <ul>
-          <li>Reclaim valuable storage space</li>
-          <li>Remove duplicate photos & videos</li>
-          <li>Keep only your best memories</li>
-        </ul>
-        <ul>
-          <li>Boost iPhone performance</li>
-          <li>Compress without quality loss</li>
-        </ul>
-      </div>
-    </div>
-  </div>
   <div class="container">
     <div class="block-about-inner">
       <div class="title">Powerful AI Cleaner</div>
@@ -59,10 +37,3 @@ const iphoneUrl = assetUrl(iphone);
     </div>
   </div>
 </div>
-
-<script>
-  const features = document.querySelector("[data-feature-toggle]");
-  if (features) {
-    window.setInterval(() => features.classList.toggle("active"), 2000);
-  }
-</script>
