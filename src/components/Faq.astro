@@ -1,0 +1,122 @@
+---
+import "../styles/blocks/faq.sass";
+
+const items = [
+  {
+    question: "What is RoboClean?",
+    answer:
+      "RoboClean is an iPhone cleaner app that helps you free up storage space. It allows you to find and delete similar photos, remove old screenshots, clean up duplicate contacts, and compress photos and videos to make more space on your iPhone.",
+  },
+  {
+    question: "Which devices and platforms does RoboClean support?",
+    answer: "RoboClean currently works on iPhone with iOS 15.6 or later.",
+  },
+  {
+    question: "How do I get started with RoboClean?",
+    answer:
+      "Open RoboClean and allow access to your photo library, contacts, and calendar events. Then tap Fast Cleaning. Scanning all your photos, videos, contacts, and events might take some time, especially if you have a lot of files. Don't close the app while it's scanning. Once the scan is complete, you'll see the results. Just review the files and select the ones you want to delete. The rest will stay on your iPhone.",
+  },
+  {
+    question: "Does RoboClean delete anything automatically?",
+    answer:
+      "No. RoboClean never deletes photos, videos, contacts, or events without your permission.",
+  },
+  {
+    question: "If I deleted a photo by mistake, what should I do?",
+    answer:
+      "All deleted photos and videos go to the Recently Deleted album in your Apple Photos app. You can recover them within 30 days.",
+  },
+  {
+    question: "Can I recover deleted contacts?",
+    answer:
+      "RoboClean doesn't keep a copy of your contacts, so we can't restore them. You can try recovering them through iCloud or Google Contacts.",
+  },
+  {
+    question: "Is my personal data safe?",
+    answer:
+      "Yes. RoboClean doesn't store your personal files on our servers or share them with anyone.",
+  },
+  {
+    question: "Can anyone see my photos and videos?",
+    answer:
+      "No. All your photos and videos stay on your iPhone and are never uploaded or shared anywhere.",
+  },
+  {
+    question: "How much storage space can I free up?",
+    answer:
+      "It depends on how much space your photos and videos take up and what you're ready to do with them. You can free up space by deleting similar photos and videos or compressing large files without deleting them.",
+  },
+];
+---
+
+<section class="block-faq" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="block-faq-inner">
+      <div class="block-faq__intro">
+        <h2 class="block-faq__title" id="faq-title">
+          Questions,<br />
+          <span class="block-faq__title-accent">answered.</span>
+        </h2>
+        <p class="block-faq__lede">
+          Something else? <a href="/contact">Write to us</a> — we answer every message.
+        </p>
+      </div>
+
+      <div class="block-faq__list" data-faq-list>
+        {items.map((item, index) => (
+          <div class:list={["block-faq__item", { "is-open": index === 0 }]} data-faq-item>
+            <button
+              type="button"
+              class="block-faq__trigger"
+              aria-expanded={index === 0 ? "true" : "false"}
+              data-faq-trigger
+            >
+              <span class="block-faq__question">{item.question}</span>
+              <span class="block-faq__icon" aria-hidden="true"></span>
+            </button>
+            <div class="block-faq__panel" data-faq-panel>
+              <div class="block-faq__panel-inner">
+                <p class="block-faq__answer">{item.answer}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setFaqOpen(root, item) {
+    root.querySelectorAll("[data-faq-item]").forEach((other) => {
+      const open = other === item;
+      other.classList.toggle("is-open", open);
+      const trigger = other.querySelector("[data-faq-trigger]");
+      if (trigger instanceof HTMLButtonElement) {
+        trigger.setAttribute("aria-expanded", String(open));
+      }
+    });
+  }
+
+  function initFaq() {
+    const root = document.querySelector("[data-faq-list]");
+    if (!(root instanceof HTMLElement) || root.dataset.faqReady === "1") return;
+    root.dataset.faqReady = "1";
+
+    root.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const trigger = target.closest("[data-faq-trigger]");
+      if (!(trigger instanceof HTMLButtonElement) || !root.contains(trigger)) return;
+
+      const item = trigger.closest("[data-faq-item]");
+      if (!item) return;
+
+      const isOpen = item.classList.contains("is-open");
+      setFaqOpen(root, isOpen ? null : item);
+    });
+  }
+
+  initFaq();
+  document.addEventListener("astro:page-load", initFaq);
+</script>

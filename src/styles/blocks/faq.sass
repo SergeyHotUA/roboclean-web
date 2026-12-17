@@ -1,0 +1,185 @@
+.block-faq
+  padding: 96px 0 100px
+  background: #fff
+
+.block-faq-inner
+  display: grid
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.35fr)
+  gap: 56px 72px
+  align-items: start
+  max-width: 1100px
+  margin: 0 auto
+
+.block-faq__intro
+  position: sticky
+  top: 120px
+
+.block-faq__title
+  color: #0A0D23
+  font-family: "Montserrat", "Nunito", sans-serif
+  font-size: clamp(40px, 5vw, 56px)
+  font-weight: 700
+  letter-spacing: -0.03em
+  line-height: 1.08
+  margin: 0 0 20px
+
+.block-faq__title-accent
+  color: #5B7CFF
+  display: inline-block
+
+.block-faq__lede
+  color: #5d5b7a
+  font-size: 17px
+  font-weight: 500
+  line-height: 1.55
+  margin: 0
+  max-width: 280px
+
+  a
+    color: #5B7CFF
+    font-weight: 700
+    text-decoration: none
+    border-bottom: 1px solid rgba(91, 124, 255, 0.35)
+    transition: border-color 0.2s ease, color 0.2s ease
+
+    &:hover
+      color: #3f5fe0
+      border-bottom-color: #3f5fe0
+
+.block-faq__list
+  border-top: 1px solid rgba(10, 13, 35, 0.1)
+
+.block-faq__item
+  border-bottom: 1px solid rgba(10, 13, 35, 0.1)
+
+.block-faq__trigger
+  align-items: center
+  background: transparent
+  border: 0
+  color: #0A0D23
+  cursor: pointer
+  display: flex
+  font: inherit
+  gap: 20px
+  justify-content: space-between
+  padding: 22px 4px
+  text-align: left
+  transition: color 0.2s ease
+  width: 100%
+
+  &:hover
+    color: #5B7CFF
+
+    .block-faq__icon
+      background: rgba(91, 124, 255, 0.12)
+      color: #5B7CFF
+
+  &:focus-visible
+    outline: 2px solid #5B7CFF
+    outline-offset: 4px
+    border-radius: 8px
+
+.block-faq__question
+  flex: 1
+  font-family: "Montserrat", "Nunito", sans-serif
+  font-size: 18px
+  font-weight: 700
+  letter-spacing: -0.015em
+  line-height: 1.35
+
+.block-faq__icon
+  align-items: center
+  background: rgba(10, 13, 35, 0.04)
+  border-radius: 50%
+  color: #5B7CFF
+  display: inline-flex
+  flex: 0 0 auto
+  height: 34px
+  justify-content: center
+  position: relative
+  transition: background 0.2s ease, color 0.2s ease, transform 0.25s ease
+  width: 34px
+
+  &::before,
+  &::after
+    background: currentColor
+    border-radius: 2px
+    content: ""
+    position: absolute
+    transition: transform 0.25s ease, opacity 0.2s ease
+
+  &::before
+    height: 2px
+    width: 12px
+
+  &::after
+    height: 12px
+    width: 2px
+
+.block-faq__panel
+  display: grid
+  grid-template-rows: 0fr
+  transition: grid-template-rows 0.28s ease
+
+.block-faq__panel-inner
+  min-height: 0
+  overflow: hidden
+
+.block-faq__answer
+  color: #5d5b7a
+  font-size: 16px
+  font-weight: 500
+  line-height: 1.6
+  margin: 0
+  max-width: 54ch
+  padding: 0 42px 22px 4px
+
+.block-faq__item.is-open
+  .block-faq__trigger
+    color: #0A0D23
+    padding-bottom: 12px
+
+  .block-faq__icon
+    background: rgba(91, 124, 255, 0.14)
+    color: #5B7CFF
+    transform: rotate(45deg)
+
+  .block-faq__panel
+    grid-template-rows: 1fr
+
+@media (max-width: 992px)
+  .block-faq-inner
+    gap: 40px 48px
+
+  .block-faq__title
+    font-size: clamp(36px, 6vw, 48px)
+
+@media (max-width: 768px)
+  .block-faq
+    padding: 64px 0 72px
+
+  .block-faq-inner
+    grid-template-columns: 1fr
+    gap: 28px
+
+  .block-faq__intro
+    position: static
+
+  .block-faq__lede
+    max-width: none
+
+  .block-faq__trigger
+    padding: 18px 2px
+    gap: 16px
+
+  .block-faq__question
+    font-size: 16px
+
+  .block-faq__icon
+    height: 30px
+    width: 30px
+
+  .block-faq__answer
+    font-size: 15px
+    padding-right: 36px
+    padding-bottom: 18px
